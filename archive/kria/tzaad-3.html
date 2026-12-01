@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>צעד 3 | קריאה לפי נושאים - רק חזק ואמץ!</title>
+<meta name="description" content="צעד 3 - כל המאמרים שפורסמו בעלון השבועי של GYE, לקריאה ברצף ולהורדה.">
+<style>
+  :root{color-scheme:light}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fbf8f2;color:#3d3d3d;direction:rtl;
+       font-family:'Open Sans','Noto Sans Hebrew',Arial,sans-serif;line-height:1.75;}
+  .banner{background:#0e2b4c;text-align:center;line-height:0;}
+  .banner img{width:100%;max-width:760px;height:auto;}
+  .wrap{max-width:760px;margin:0 auto;padding:18px;}
+  .back{display:inline-block;color:#1376c8;text-decoration:none;font-size:15px;margin-bottom:12px;}
+  h1.topic{margin:0 0 4px;font-size:32px;line-height:1.25;color:#1c4587;font-weight:700;}
+  .cnt{margin:0 0 18px;font-size:16px;color:#6a6a6a;}
+  /* כפתור ההורדה - סגול הבית, אותו משקל של כפתורי הארכיון (#126: הגופן לא זז) */
+  .dl{display:block;text-align:center;text-decoration:none;background:#624b78;color:#fff;
+      border-radius:7px;padding:16px 14px;font-size:20px;font-weight:700;margin-bottom:18px;}
+  .dl:hover{background:#523e65;}
+  /* התפריט - נגלל, ולא נערם לאורך כל הדף. הפריט הפעיל מסומן בכחול מלא. */
+  .menu{max-height:230px;overflow-y:auto;border:1px solid #ddd6c8;border-radius:7px;
+        background:#fff;margin-bottom:16px;}
+  .menu a{display:block;padding:11px 14px;text-decoration:none;color:#1c4587;font-size:17px;
+          border-bottom:1px solid #eee7da;}
+  .menu a:last-child{border-bottom:0}
+  .menu a .mn{color:#8a8272;font-size:14px;margin-inline-end:9px;}
+  .menu a.on{background:#1c4587;color:#fff;font-weight:700;}
+  .menu a.on .mn{color:#c9d9ee}
+  /* סרגל הדפדוף - למעלה וגם למטה, כבקשתו */
+  .nav{display:flex;align-items:center;gap:8px;margin:14px 0;}
+  .nav button{flex:1 1 0;background:#1c4587;color:#fff;border:0;border-radius:7px;
+              padding:13px 8px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;}
+  .nav button:disabled{background:#c3cedd;cursor:default;}
+  .nav .pos{flex:0 0 auto;font-size:15px;color:#6a6a6a;min-width:84px;text-align:center;}
+  article{background:#fff;border:1px solid #ddd6c8;border-radius:9px;padding:22px 20px;}
+  article h2{margin:0 0 6px;font-size:28px;line-height:1.3;color:#1c4587;text-align:center;font-weight:700;}
+  article .iss{margin:0 0 22px;font-size:15px;color:#6a6a6a;text-align:center;}
+  article .iss a{color:#1376c8;}
+  article p{margin:0 0 18px;text-align:justify;font-size:18px;}
+  article p:last-child{margin-bottom:0}
+  article strong{color:#1c4587}
+  article a{color:#1376c8}
+  article .tak{background:#f4f8f9;border-right:5px solid #1c4587;padding:14px 18px;margin:0 0 22px;}
+  article .tak p{margin:0;color:#1c4587;font-weight:700;text-align:right;}
+  article p.note{font-size:0.84em;line-height:1.6;color:#6a6a6a;}
+  footer{text-align:center;font-size:14px;color:#8a8272;padding:26px 18px 0;line-height:1.8;}
+  footer a{color:#1376c8}
+  @media (max-width:520px){h1.topic{font-size:26px}article h2{font-size:23px}article p{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="banner">
+  <img src="https://gyenewsletters.netlify.app/images/hebrew-header-archive.png" width="1980"
+       alt="רק חזק ואמץ! — העלון השבועי של GYE - ארכיון גיליונות">
+</div>
+<div class="wrap">
+  <a class="back" href="https://gyenewsletters.netlify.app/archive/">← כל הגיליונות</a>
+  <h1 class="topic">צעד 3</h1>
+  <p class="cnt">3 מאמרים מהמדור &quot;צעדני ואושעה&quot;</p>
+  <a class="dl" href="https://gyenewsletters.netlify.app/files/tzaad-3.pdf">הורדת כל המאמרים ב-PDF</a>
+  <nav class="menu" id="menu">
+    <a href="#14" data-i="0"><span class="mn">גיליון 14</span>מי פה המנהל?</a>
+    <a href="#15" data-i="1"><span class="mn">גיליון 15</span>למסור ולהתמסר</a>
+    <a href="#16" data-i="2"><span class="mn">גיליון 16</span>מה רוצים ממני?</a>
+  </nav>
+  <div class="nav" data-where="top">
+    <button class="prev" type="button">הקודם →</button>
+    <span class="pos"></span>
+    <button class="next" type="button">← הבא</button>
+  </div>
+  <article id="art"></article>
+  <div class="nav" data-where="bot">
+    <button class="prev" type="button">הקודם →</button>
+    <span class="pos"></span>
+    <button class="next" type="button">← הבא</button>
+  </div>
+  <footer>
+    לתגובות והצעות: <a href="mailto:shmor.help@gmail.com">shmor.help@gmail.com</a><br>
+    <a href="https://gye.org.il" referrerpolicy="no-referrer" target="_blank">gye.org.il</a>
+  </footer>
+</div>
+<script>
+  var TOPIC = "צעד 3";
+  var ARTICLES = [{"n":14,"title":"מי פה המנהל?","issue":"תולדות תשפ\"ז","url":"https://gyenewsletters.netlify.app/drafts/toldot-5787.html#maamar3","tak":null,"blocks":[{"note":false,"html":"הוא השקיע חודשים ארוכים בתכנון ההצגה עד לפרטי הפרטים הכי קטנים, והרגיש שהוא עומד להגשים את חלום חייו. אבל כבר בחזרות התחילו האכזבות. התלבושות הגיעו מהמפעל כשאינן מעוצבות בדיוק לפי ההנחיות, התזמורת אמנם ניגנה לפי התווים, אבל התחושה שלו הייתה שיש שם זיוף, שמשהו לא מספיק אותנטי."},{"note":false,"html":"שלא לדבר על השחקנים. הם אמנם שיננו בהתמדה את הטקסטים הארוכים שכתב, אבל כשעמדו על הבמה שכחו מדי פעם כמה מילים, וזאת אחרי שהוא בחר ובחן כל מילה בקפידה רבה. גם צורת ההגשה שלהם לא ענתה על הציפיות, ובמיוחד באותם חלקים שמבחינתו היו אמורים להיות המרגשים ביותר. הוא הרגיש איך אט אט הורסים את כל מה שבנה בעמל רב."},{"note":false,"html":"הוא ניסה להיות מתחשב ואדיב, והסביר שוב ושוב בסבלנות את החזון שלו. כשזה לא הביא לתוצאה הרצויה, הוא ניסה גם להיות תקיף וסמכותי ולהציב גבולות ברורים. אבל שום דבר לא עזר. התוכנית שלו נראתה אולי מצוין על הנייר, אבל התנפצה אל סלעי המציאות הנוקשה."},{"note":false,"html":"ואז הגיע היום הגדול. הוא ישב בפאתי האולם החשוך, והרגיש איך החושך הולך ומתגבר לאורך כל ההצגה. היא אמנם הסתיימה במחיאות כפיים סוערות, אך בפיו היה טעם צורב של החמצה. רק הוא ידע איך זה \u003cspan style=\"color:#1c4587; font-weight:700;\">באמת\u003c/span> אמור היה להיות. אם רק היו כולם יותר קשובים לו, עד הניואנס הכי קטן, ההצגה הייתה יכולה להיות מושלמת."},{"note":false,"html":"אחרי תקופה ארוכה וכואבת של ניסיונות כושלים ומאכזבים, הוא החליט לעזוב את תפקיד הבמאי ולהפוך לשחקן פשוט. המעבר היה אמנם קשה, אך הוא גילה שהוא משמעותי ומשתלם."},{"note":false,"html":"ההבדל העיקרי היה שכבר לא הייתה לו בראש תמונה ברורה של איך ההצגה צריכה להיראות. הרי הוא כבר לא זה שכותב את התסריטים. אם התרחש על הבמה משהו לא צפוי, בחזרות או בהצגה עצמה, הוא פשוט הקשיב להוראות שלחש הבמאי לתוך האוזנייה שאותה הרכיב, וניסה לבצע אותן ביעילות המירבית. עול כבד של אחריות עודפת ירד מעל כתפיו, ולראשונה מזה זמן רב הרגיש שהוא באמת מסוגל לנשום לרווחה."},{"note":false,"html":"בצעד הראשון הודינו בחוסר האונים שלנו מול התאווה, בצעד השני הגענו לאמונה בכוח גדול מעצמנו שיכול לעזור לנו \u003cspan style=\"font-size:13px;\">(הקב&quot;ה)\u003c/span>, ובצעד השלישי אנחנו מתחילים בבניית מערכת יחסים חדשה איתו, שמבוססת על כך שמעכשיו הוא זה שכותב את התסריטים ולא אנחנו."},{"note":false,"html":"זה נשמע קצת מוזר, כי הרי ברור שהקב&quot;ה הוא בורא העולם ומנהיגו, וכותב בהשגחה פרטית מדויקת את התסריטים של כל הברואים כולם. אז במה בדיוק מתבטאת כתיבת התסריטים \u003cspan style=\"color:#1c4587; font-weight:700;\">שלנו\u003c/span>?"},{"note":false,"html":"בתחילת הדרך של ההחלמה בדרך כלל קשה לנו לראות את זה, אבל זה מתבטא בהתנגשות היומיומית שלנו עם המציאות, בהתנגדות העזה שלנו לכל מה שלא קורה בדיוק כמו שהיינו רוצים. כל זה גורם לנו להצפה של רגשות שליליים קשים. אנחנו מחפשים מפלט ומוצאים נחמה אצל התאווה."},{"note":false,"html":"ברגע שאנחנו מפסיקים לנהל את המציאות, וקשובים להוראות של &quot;הבמאי הראשי&quot;, יורד משקל רגשי כבד מעל כתפינו, ואנחנו כבר הרבה פחות מרגישים צורך לברוח."},{"note":false,"html":"ויש כאן גם רובד נוסף: הזכרנו \u003ca href=\"https://gyenewsletters.netlify.app/drafts/nitzavim-5786.html#maamar3\" target=\"_blank\" style=\"color:#1376c8; text-decoration:underline;\">בעבר\u003c/a> את דברי הרבי מקוצק על כך ש&quot;הקב&quot;ה נמצא היכן שנותנים לו להיכנס&quot;. אם אנחנו חסרי אונים מול התאווה, ואנחנו מאמינים שהקב&quot;ה יכול להשאיר אותנו נקיים, אנחנו חייבים לתת בידיו את ההגה."},{"note":false,"html":"אי אפשר לאחוז את החבל משני קצותיו. אנחנו לא יכולים להמשיך להתנגד בכל תוקף להשגחה הפרטית שלו בכל תחומי חיינו, ובאותה נשימה גם לבקש שבהתמודדות מול התאווה נזכה להשגחה פרטית מיוחדת שמעטים זוכים לה."},{"note":false,"html":"אז מעכשיו - \u003cspan style=\"color:#1c4587; font-weight:700;\">\u003ca href=\"https://hngn.co.il/songs/8268/%D7%9B%D7%9B%D7%94-%D7%94-%D7%A8%D7%A6%D7%94\" target=\"_blank\" style=\"color:#1376c8; text-decoration:underline;\">הקב&quot;ה מנהל את ההצגה!\u003c/a>\u003c/span>"}]},{"n":15,"title":"למסור ולהתמסר","issue":"ויצא תשפ\"ז","url":"https://gyenewsletters.netlify.app/drafts/vayetze-5787.html#maamar3","tak":null,"blocks":[{"note":false,"html":"בצעד השלישי אנחנו מקבלים החלטה לבנות מערכת יחסים חדשה עם הקב&quot;ה, ונותנים לו להיות המנהל שקובע את כל מה שקורה בחיי היום יום שלנו. הצעד הזה נשמע קצת מוזר ולא מובן. הרי בכל מקרה הקב&quot;ה קובע מה יהיה, אז מה בעצם אנחנו נדרשים לעשות?"},{"note":false,"html":"נוכל להבין זאת יותר באמצעות התבוננות באחד מפסוקי התורה. כאשר יוסף מספר לאחיו את החלום הרומז לכך שהוא יהיה המנהיג, הם תמהים: &quot;הֲמָלֹךְ תִּמְלֹךְ עָלֵינוּ? אִם מָשׁוֹל תִּמְשֹׁל בָּנוּ?&quot; \u003cspan style=\"font-size:13px;\">(בראשית לז ח)\u003c/span>. האם אתה חושב שתהיה עלינו מלך או מושל?"},{"note":false,"html":"מה בעצם ההבדל בין מלך למושל?"},{"note":false,"html":"המפרשים מסבירים ש&#39;מלך&#39; הוא מנהיג שהעם מקבל אותו עליו ברצון - &#39;ומלכותו ברצון קיבלו עליהם&#39;. ולכן הוא נקרא &#39;מלך&#39;, מלשון &#39;להימלך&#39;, כלומר להתייעץ ולשקול את הדבר לפני שמקבלים החלטה לגביו. לעומת זאת, &#39;מושל&#39; הוא מי שמנהיג את העם בכוח, גם בניגוד לרצונו \u003cspan style=\"font-size:13px;\">(ראב&quot;ע וקול אליהו להגר&quot;א. ואולי &#39;מושל&#39; נקרא כך מלשון הפסוק &#39;לְמָשָׁל וְלִשְׁנִינָה&#39; (דברים כח לז), ביטוי שמתייחס לדיבור של גנות וזלזול, מכיוון ששליטה הנעשית בעל כורחו של הנשלט, כרוכה גם בביזיונו ובהשפלת כבודו העצמי)\u003c/span>."},{"note":false,"html":"ה&#39; אמנם קובע מה יקרה, גם בניגוד לרצוננו, אבל בצעד השלישי אנחנו מקבלים החלטה לקבל את ההנהגה שלו ברצון, ולהפסיק להתנגד לדברים שלא מוצאים חן בעינינו. בשפת תוכנית הצעדים הפעולה הזו נקראת &#39;למסור&#39;, כלומר להפקיד בידיו מרצוננו את ההגה של מאורעות חיינו."},{"note":false,"html":"רבי נחמן מברסלב הדריך בדיוק כך, יותר ממאה שנה לפני שנוסדה תוכנית הצעדים. הוא העיד על עצמו, שבתחילת כל יום הוא מוסר לה&#39; את כל הפעולות שיעשה במהלך היום, ואז כבר אינו צריך לדאוג אם הדברים מתנהלים כראוי. ואם ה&#39; יחליט שהדברים יתרחשו באופן אחר, גם אז הוא יהיה מרוצה \u003cspan style=\"font-size:13px;\">(\u003ca href=\"https://gyenewsletters.netlify.app/pdf/lemasor-rabi-nachman-5787.pdf\" target=\"_blank\" style=\"color:#1376c8; text-decoration:underline;\">שיחות הר&quot;ן אות ב\u003c/a>)\u003c/span>."},{"note":false,"html":"כבר הזכרנו במאמר \u003ca href=\"https://gyenewsletters.netlify.app/drafts/toldot-5787.html#maamar3\" target=\"_blank\" style=\"color:#1376c8; text-decoration:underline;\">הקודם\u003c/a>, שההתנגדות שלנו לדברים שמתרחשים בחיינו גורמת להצפה של רגשות שליליים. אנחנו מחפשים מפלט מהם ומוצאים נחמה מדומה אצל התאווה. אולם ברגע שאנחנו מוכנים לקבל את הנהגת ה&#39; כפי שהיא, יורד מפלס הרגשות השליליים בצורה דרסטית, וגם הצורך שלנו לברוח פוחת."},{"note":false,"html":"זו אחת הסיבות לכך שבתוכנית הצעדים מקובל לומר את &#39;תפילת השלווה&#39;, שבה מבקשים מהקב&quot;ה לעזור לנו &#39;לקבל את הדברים שאין ביכולתי לשנותם&#39;, ולבצע בצורה טובה את הצעד השלישי."},{"note":false,"html":"אבל לא מספיק רק &#39;למסור&#39;. אנחנו צריכים גם &#39;להתמסר&#39;. לא רק לקבל ברצון את הנהגת ה&#39;, אלא גם לברר עם עצמנו בכנות &#39;מָה ה&#39; אֱלֹקֶיךָ שֹׁאֵל מֵעִמָּךְ&#39; ולפעול בהתאם. נרחיב בעזרת ה&#39; בנקודה זו במאמר הבא, ובכך עוסקים גם הצעדים הבאים, שממשיכים ומשלימים את התהליך."},{"note":false,"html":"אז קדימה, \u003cspan style=\"color:#1c4587; font-weight:700;\">למסור ולהתמסר!\u003c/span>"}]},{"n":16,"title":"מה רוצים ממני?","issue":"וישלח תשפ\"ז","url":"https://gyenewsletters.netlify.app/drafts/vayishlach-5787.html#maamar3","tak":null,"blocks":[{"note":false,"html":"השעה היא ארבע וחצי לפנות בוקר. ליל שישי, ערב שבת קודש פרשת &#39;נשא&#39; שנת תשכ&quot;ד. אחרי לילה ארוך של לימוד תורה בהתמדה, יושב הגאון רבי שמשון דוד פינקוס, אז רק בן תשע עשרה, וכותב לעצמו דברי התבוננות וחשבון נפש."},{"note":false,"html":"במהלך הלילה, כשהעייפות התגברה והחשק ללמוד נחלש, הוא מצא את עצמו מתלבט: האם כדאי שיכריח את עצמו להמשיך, או שאין בכך תועלת כי לא יצליח להתרכז וללמוד כראוי."},{"note":false,"html":"כשישב לכתוב, התגלה לו, כלשונו, &#39;הרגש חדש&#39; בעבודת ה&#39;. הוא הבין שכל צדדי הספק היו רק לגבי רצונותיו שלו, אבל &quot;לא עלה על דעתי אף פעם מהו רצונו של הקב&quot;ה עתה ברגע זה, ומה \u003cspan style=\"color:#1c4587; font-weight:700;\">הוא\u003c/span> רוצה&quot; \u003cspan style=\"font-size:13px;\">(השמש בגבורתו ח&quot;א עמ&#39; 160)\u003c/span>."},{"note":false,"html":"בדומה לכך מסופר על אחד מגדולי חסידיו של בעל התניא. הוא היה למדן ועובד ה&#39;, וגם עשיר גדול ובעל צדקה מופלג. עד אותו יום מר ונמהר, שבו איבד את כל הונו ונשאר בחובות גדולים."},{"note":false,"html":"הוא הגיע אל בעל התניא ושפך בפניו את ליבו, באומרו שהוא מצדיק עליו את הדין ומוכן לחיות בעניות, אבל איך ייתכן שלא יקיים קודם כל את הבטחותיו? הרי יהיה בכך חילול ה&#39; גדול!"},{"note":false,"html":"הוא ביקש מבעל התניא לעורר עליו רחמים וסיים במילים האלה: &quot;רבי, אני צריך לשלם את כל חובותיי, ואני צריך לחתן את בנותיי, ואני צריך לתת לקרובי המשפחה שלי את מה שהבטחתי להם&quot;."},{"note":false,"html":"בעל התניא האזין בריכוז לדבריו ושקע בדבקות עצומה. לאחר זמן ממושך הרים את ראשו והגיב: \u003cspan style=\"color:#1c4587; font-weight:700;\">&quot;אתה אומר רק מה אתה צריך, אבל אתה לא אומר בשביל מה \u003ca href=\"https://gyenewsletters.netlify.app/drafts/ma-tzrichim-song.html\" target=\"_blank\" style=\"color:#1376c8; text-decoration:underline;\">צריכים\u003c/a> אותך!&quot;\u003c/span>"},{"note":false,"html":"כששמע זאת החסיד, &quot;נכנסו הדברים בעומק פנימיות נקודת לבבו&quot; והוא התעלף. מיד אחרי שהתעורר, השקיע את עצמו במסירות רבה בעבודת ה&#39;, והסיח את דעתו לחלוטין מהחובות המעיקים."},{"note":false,"html":"כעבור זמן קרא לו בעל התניא וציווהו לחזור לעסקיו. הוא חזר והתעשר, שילם את כל חובותיו והתחייבותיו, ונעשה בעל צדקה גדול עוד יותר \u003cspan style=\"font-size:13px;\">(אגרות קודש לרבי הריי&quot;ץ ח&quot;ג עמ&#39; תלט)\u003c/span>."},{"note":false,"html":"זו בדיוק הנקודה שאנו עובדים עליה בצעד 3. במשך שנים התרגלנו לפעול מתוך הרצון העצמי שלנו. לא רק ביחס לתאווה, אלא גם בדברים טובים שעשינו. \u003cspan style=\"color:#1c4587; font-weight:700;\">בצעד 3 אנחנו מקבלים החלטה: מעתה והלאה ננסה לשאול מה הקב&quot;ה רוצה, ולהכניס את השאלה הזו כמה שיותר לרגעי היום יום שלנו.\u003c/span>"},{"note":false,"html":"זה סוג של החלפת מנוע. במקום שהרצון העצמי שלנו ידחוף אותנו לעשות דברים, רצון ה&#39; יהיה זה שיניע אותנו. למשל: כשאנחנו מתכננים את היום שלנו, במקום לשאול את עצמנו מה אנחנו רוצים להספיק היום, ננסה לשאול מה הקב&quot;ה היה רוצה שנעשה היום."},{"note":false,"html":"בהחלט ייתכן שבמקרים רבים ההתנהלות המעשית תהיה דומה, אבל המקום הנפשי שמתוכו אנחנו פועלים יהיה שונה לגמרי. וכתוצאה מכך, אם למשל יהיה שיבוש בתוכניות שלנו, במקום ללחוץ חזק יותר, ננסה לשאול את עצמנו: מה הקב&quot;ה היה רוצה שנעשה במצב שנוצר?"},{"note":false,"html":"אם נהיה כנים עם עצמנו, נוכל להודות שמדובר באורח חיים שונה בתכלית מזה שהיינו מורגלים אליו. למעשה, זה דורש מאתנו להחליף את הציר המרכזי שעליו סובבים כל תחומי חיינו."},{"note":false,"html":"אולי עכשיו אנחנו מבינים קצת יותר לעומק את דברי הרבי מקוצק על כך ש&quot;הקב&quot;ה נמצא היכן שנותנים לו להיכנס&quot;. בתוכנית הצעדים אנחנו לומדים כל יום, צעד אחר צעד, איך לפתוח לו את הדלת ולהזמין אותו פנימה. בהצלחה!"}]}];
+
+  var A = ARTICLES, i = 0;
+  var art = document.getElementById('art'), menu = document.getElementById('menu');
+  function render(k, push){
+    i = Math.max(0, Math.min(A.length - 1, k));
+    var a = A[i];
+    art.innerHTML = '<h2>' + a.title + '</h2>'
+      + '<p class="iss">מתוך <a href="' + a.url + '">' + a.issue + '</a></p>'
+      + (a.tak ? '<div class="tak"><p>' + a.tak + '</p></div>' : '')
+      + a.blocks.map(function(b){ return '<p' + (b.note ? ' class="note"' : '') + '>' + b.html + '</p>'; }).join('');
+    var ls = menu.children;
+    for (var j = 0; j < ls.length; j++) ls[j].className = j === i ? 'on' : '';
+    if (ls[i] && ls[i].scrollIntoView) ls[i].scrollIntoView({block:'nearest'});
+    var bars = document.querySelectorAll('.nav');
+    for (var j = 0; j < bars.length; j++){
+      bars[j].querySelector('.prev').disabled = i === 0;
+      bars[j].querySelector('.next').disabled = i === A.length - 1;
+      bars[j].querySelector('.pos').textContent = (i + 1) + ' מתוך ' + A.length;
+    }
+    if (push) history.replaceState(null, '', '#' + a.n);
+    document.title = a.title + ' | ' + TOPIC;
+  }
+  function go(d, from){
+    render(i + d, true);
+    // דפדוף מהסרגל התחתון קופץ לראש המאמר - אחרת המאמר הבא נפתח באמצעו.
+    if (from === 'bot') art.scrollIntoView({block:'start'});
+  }
+  menu.addEventListener('click', function(e){
+    var a = e.target.closest('a'); if (!a) return;
+    e.preventDefault(); render(+a.dataset.i, true); art.scrollIntoView({block:'start'});
+  });
+  var bars = document.querySelectorAll('.nav');
+  for (var j = 0; j < bars.length; j++){
+    (function(bar, where){
+      bar.querySelector('.prev').addEventListener('click', function(){ go(-1, where); });
+      bar.querySelector('.next').addEventListener('click', function(){ go(1, where); });
+    })(bars[j], bars[j].dataset.where);
+  }
+  // כניסה ישירה למאמר: #<מספר גיליון>. מספר שאינו ברשימה נופל למאמר הראשון.
+  var h = (location.hash || '').replace('#', ''), start = 0;
+  for (var j = 0; j < A.length; j++) if (String(A[j].n) === h) start = j;
+  render(start, false);
+
+</script>
+</body>
+</html>
