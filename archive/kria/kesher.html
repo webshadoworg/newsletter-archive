@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קשר | קריאה לפי נושאים - רק חזק ואמץ!</title>
+<meta name="description" content="קשר - כל המאמרים שפורסמו בעלון השבועי של GYE, לקריאה ברצף ולהורדה.">
+<style>
+  :root{color-scheme:light}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fbf8f2;color:#3d3d3d;direction:rtl;
+       font-family:'Open Sans','Noto Sans Hebrew',Arial,sans-serif;line-height:1.75;}
+  .banner{background:#0e2b4c;text-align:center;line-height:0;}
+  .banner img{width:100%;max-width:760px;height:auto;}
+  .wrap{max-width:760px;margin:0 auto;padding:18px;}
+  .back{display:inline-block;color:#1376c8;text-decoration:none;font-size:15px;margin-bottom:12px;}
+  h1.topic{margin:0 0 4px;font-size:32px;line-height:1.25;color:#1c4587;font-weight:700;}
+  .cnt{margin:0 0 18px;font-size:16px;color:#6a6a6a;}
+  /* כפתור ההורדה - סגול הבית, אותו משקל של כפתורי הארכיון (#126: הגופן לא זז) */
+  .dl{display:block;text-align:center;text-decoration:none;background:#624b78;color:#fff;
+      border-radius:7px;padding:16px 14px;font-size:20px;font-weight:700;margin-bottom:18px;}
+  .dl:hover{background:#523e65;}
+  /* התפריט - נגלל, ולא נערם לאורך כל הדף. הפריט הפעיל מסומן בכחול מלא. */
+  .menu{max-height:230px;overflow-y:auto;border:1px solid #ddd6c8;border-radius:7px;
+        background:#fff;margin-bottom:16px;}
+  .menu a{display:block;padding:11px 14px;text-decoration:none;color:#1c4587;font-size:17px;
+          border-bottom:1px solid #eee7da;}
+  .menu a:last-child{border-bottom:0}
+  .menu a .mn{color:#8a8272;font-size:14px;margin-inline-end:9px;}
+  .menu a.on{background:#1c4587;color:#fff;font-weight:700;}
+  .menu a.on .mn{color:#c9d9ee}
+  /* סרגל הדפדוף - למעלה וגם למטה, כבקשתו */
+  .nav{display:flex;align-items:center;gap:8px;margin:14px 0;}
+  .nav button{flex:1 1 0;background:#1c4587;color:#fff;border:0;border-radius:7px;
+              padding:13px 8px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;}
+  .nav button:disabled{background:#c3cedd;cursor:default;}
+  .nav .pos{flex:0 0 auto;font-size:15px;color:#6a6a6a;min-width:84px;text-align:center;}
+  article{background:#fff;border:1px solid #ddd6c8;border-radius:9px;padding:22px 20px;}
+  article h2{margin:0 0 6px;font-size:28px;line-height:1.3;color:#1c4587;text-align:center;font-weight:700;}
+  article .iss{margin:0 0 22px;font-size:15px;color:#6a6a6a;text-align:center;}
+  article .iss a{color:#1376c8;}
+  article p{margin:0 0 18px;text-align:justify;font-size:18px;}
+  article p:last-child{margin-bottom:0}
+  article strong{color:#1c4587}
+  article a{color:#1376c8}
+  article .tak{background:#f4f8f9;border-right:5px solid #1c4587;padding:14px 18px;margin:0 0 22px;}
+  article .tak p{margin:0;color:#1c4587;font-weight:700;text-align:right;}
+  article p.note{font-size:0.84em;line-height:1.6;color:#6a6a6a;}
+  footer{text-align:center;font-size:14px;color:#8a8272;padding:26px 18px 0;line-height:1.8;}
+  footer a{color:#1376c8}
+  @media (max-width:520px){h1.topic{font-size:26px}article h2{font-size:23px}article p{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="banner">
+  <img src="https://gyenewsletters.netlify.app/images/hebrew-header-archive.png" width="1980"
+       alt="רק חזק ואמץ! — העלון השבועי של GYE - ארכיון גיליונות">
+</div>
+<div class="wrap">
+  <a class="back" href="https://gyenewsletters.netlify.app/archive/">← כל הגיליונות</a>
+  <h1 class="topic">קשר</h1>
+  <p class="cnt">3 מאמרים מהמדור &quot;מתוק לנפש&quot;</p>
+  <a class="dl" href="https://gyenewsletters.netlify.app/files/kesher.pdf">הורדת כל המאמרים ב-PDF</a>
+  <nav class="menu" id="menu">
+    <a href="#11" data-i="0"><span class="mn">גיליון 11</span>המחיצה השקופה</a>
+    <a href="#12" data-i="1"><span class="mn">גיליון 12</span>תדאג שיהיה איתך טייס משנה!</a>
+    <a href="#13" data-i="2"><span class="mn">גיליון 13</span>תוציא את עצמך ממצרים!</a>
+  </nav>
+  <div class="nav" data-where="top">
+    <button class="prev" type="button">הקודם →</button>
+    <span class="pos"></span>
+    <button class="next" type="button">← הבא</button>
+  </div>
+  <article id="art"></article>
+  <div class="nav" data-where="bot">
+    <button class="prev" type="button">הקודם →</button>
+    <span class="pos"></span>
+    <button class="next" type="button">← הבא</button>
+  </div>
+  <footer>
+    לתגובות והצעות: <a href="mailto:shmor.help@gmail.com">shmor.help@gmail.com</a><br>
+    <a href="https://gye.org.il" referrerpolicy="no-referrer" target="_blank">gye.org.il</a>
+  </footer>
+</div>
+<script>
+  var TOPIC = "קשר";
+  var ARTICLES = [{"n":11,"title":"המחיצה השקופה","issue":"לך לך תשפ\"ז","url":"https://gyenewsletters.netlify.app/drafts/lech-lecha-5787.html#maamar2","tak":null,"blocks":[{"note":false,"html":"המעשה המצער הבא אירע לפני כמה עשרות שנים בפורים באחת הישיבות בחו&quot;ל. אחד הבחורים התחפש לליצן, שתה &#39;עד דלא ידע&#39; ועד מהרה הגיע למצב שבו הוא כבר לא שיכור קלות, אלא שיכור כלוט. כטוב ליבו ביין הוא פרץ בשמחה וריקודים, והתנגש בעוצמה בדלת זכוכית שהתנפצה מיד לרסיסים. הזכוכית הייתה מבריקה במיוחד, ובשכרותו הוא היה משוכנע שהדלת פשוט פתוחה לרווחה \u003cspan style=\"font-size:13px;\">(באותה תקופה היו הדלתות עשויות מזכוכית רגילה, ולא מזכוכית בטיחותית שבה משתמשים היום)\u003c/span>. אפילו הצוות הרפואי שהובהל למקום כדי לחבוש את פצעיו לא הצליח לשכנעו אחרת."},{"note":false,"html":"אמנם &#39;לא כל יום פורים&#39;, אבל גם בתחום התמודדות שלנו ישנה &#39;מחיצה שקופה&#39;. פעמים רבות היא זו שמפרידה בינינו לבין ההצלחה. היא שקופה גם בגלל שאנחנו לא תמיד רואים אותה, אבל בעיקר בגלל שאנחנו לא מספיק מבינים את ההשלכות שלה. \u003cspan style=\"color:#1c4587; font-weight:700;\">המחיצה הזו היא עצם העובדה שאנחנו מנסים לעשות את זה לבד.\u003c/span>"},{"note":false,"html":"זה לא שאנחנו לא מתאמצים מספיק. אנחנו קוראים דברים מעוררי השראה ולומדים טכניקות יעילות להתמודדות. אנחנו יודעים מה נכון לעשות, ורוצים בכל מאודנו לבצע את זה. אנחנו אפילו מתמידים בכך למשך כמה ימים, שבועות ואפילו חודשים, אבל איכשהו, בסופו של דבר, אנחנו מפסיקים לקיים את מה שהבטחנו לעצמנו. אנחנו לא מצליחים להחזיק מעמד לאורך זמן."},{"note":false,"html":"הניסיון המתמשך שלנו ב-GYE, כבר קרוב לעשרים שנה, מצביע על כך שהקשר עם אחרים הוא חיוני כדי שנצליח, וזה נכון לגבי כל רמות ההתמודדות. יכולות להיות לכך סיבות רבות, ומיד גם נתייחס לכמה מהן, אך הסיבה החשובה והעיקרית היא עצם העובדה שזה פשוט לא עובד לבד. וכידוע, עם עובדות \u003cspan style=\"font-size:13px;\">(שאנחנו פוגשים כל יום)\u003c/span> לא מתווכחים. המציאות היא, שכאשר אחרים שותפים להתמודדות שלנו - אנחנו מצליחים הרבה יותר. \u003cspan style=\"color:#1c4587; font-weight:700;\">אנחנו יודעים מה צריך לעשות, אבל רק הקשר עם אחרים נותן לנו את הכוח להתמיד בכך.\u003c/span>"},{"note":false,"html":"כאשר מישהו מנסה לרדת במשקל, או להפסיק לעשן, בדרך כלל הסביבה הקרובה יודעת על כך. המשפחה והחברים שותפים להתקדמות שלו. הם מתעניינים באופן יומיומי בתהליך שהוא עובר, חוגגים איתו את ההצלחות וגם מעודדים ותומכים בזמנים של קושי. הם חולקים איתו את הניסיון האישי שלהם בהתמודדויות דומות, ומתוך התחשבות הם אפילו עשויים לערוך שינויים מסוימים באורח חייהם כדי ליצור עבורו סביבה שמורה יותר מאוכל מגרה וכדו&#39;. כל הדברים האלה מאוד מקלים עליו, ומאוד מנרמלים את המסע שהוא עובר."},{"note":false,"html":"הדברים שונים מאוד כאשר מדובר בהתמודדות שלנו. המסע שלנו כרוך מטבעו בהסתרה שעליה אנחנו משלמים מחיר כבד מאוד. אנחנו עשויים למשל להרגיש שמדובר בסוד אפל שמבטל את כל המעלות שלנו. עצם התחושה הזו עשויה לגזול מאתנו המון אנרגיה, שהייתה יכולה להיות מושקעת בהתקדמות עצמה. כאשר אנחנו משתפים אדם מבין, שאולי גם התמודד בעצמו, או קבוצה של חברים שותפים לדרך, זה פורק את המשקל הכבד מעל כתפינו."},{"note":false,"html":"אבל זה לא מסתכם רק בכך. ההתעניינות הכנה והיומיומית בהתקדמות שלנו, משאירה אותנו על המסלול. בלעדיה יש שחיקה טבעית שפועלת נגדנו, כמו בכל שינוי הרגלים שאנחנו ניגשים אליו בהתלהבות אבל דועך עם הזמן. והדבר נכון במיוחד בהתמודדות שלנו עם התאווה, עם אותו כוח חזק של חיים, שלפעמים נראה חסר מעצורים. לאורך כל הדרך, ובפרט בזמנים של קושי, השותפים שלנו מזכירים לנו כל הזמן איפה אנחנו באמת שואפים להיות. ואיך רגילים לומר בתוכנית 12 הצעדים? \u003cspan style=\"color:#1c4587; font-weight:700;\">&quot;רק ביחד זה עובד!&quot;\u003c/span>"},{"note":false,"html":"\u003cspan style=\"font-size:21px; font-weight:700;\">הודעה חשובה:\u003c/span>"},{"note":false,"html":"\u003cspan style=\"font-size:17px;\">בקרוב תתקיים בע&quot;ה סדנא טלפונית שבועית. נכיר עוד חברים שמתמודדים, נתרגל ביחד כלים מעשיים ונגביר את המוטיבציה להצליח. גם אתם מוזמנים להצטרף אלינו!\u003c/span>"},{"note":false,"html":"לפרטים נוספים צרו קשר עם רפאל בטלפון&nbsp;\u003ca href=\"tel:+9720587004152\" style=\"color:#f3c33d; text-decoration:none; white-space:nowrap;\">\u003cspan dir=\"ltr\" style=\"unicode-bidi:embed;\">058-7004152\u003c/span>\u003c/a>\u003cbr>או&nbsp;במייל \u003ca href=\"mailto:shmor.help@gmail.com\" style=\"color:#f3c33d; text-decoration:none; white-space:nowrap;\">\u003cspan dir=\"ltr\" style=\"unicode-bidi:embed;\">shmor.help@gmail.com\u003c/span>\u003c/a>"}]},{"n":12,"title":"תדאג שיהיה איתך טייס משנה!","issue":"וירא תשפ\"ז","url":"https://gyenewsletters.netlify.app/drafts/vayera-5787.html#maamar2","tak":null,"blocks":[{"note":false,"html":"כולנו ודאי שמענו על הדרמה המטלטלת שהתחוללה לא מזמן בתא הטייס של טיסת &quot;פליי דובאי&quot;. טייס המשנה נטל לידיו את גרזן החירום, תקף את הטייס הראשי, וניסה לרסק את המטוס על כל נוסעיו. רק בשרשרת אירועים של השגחה פרטית מופלאה נמנע אסון כבד. מדהים שביטוי כה מוחשי של &quot;ופרוש עלינו סוכת שלומך&quot; התרחש דווקא בימי חול המועד סוכות."},{"note":false,"html":"בעקבות הסיפור הזה עולה השאלה: מהו בעצם תפקידו של טייס משנה? למה לא מספיק טייס אחד? הרי בנהיגה ברכב, ואפילו באוטובוס או משאית - מספיק נהג יחיד. אין מושג כזה של &#39;נהג משנה&#39;. אמנם נהג חדש זקוק ל&#39;נהג מלווה&#39;, אך רק למשך זמן קצר, בתקופה הראשונה של הנהיגה, ולא באופן קבוע."},{"note":false,"html":"התשובה, מן הסתם, ברורה לכולנו. הטסת מטוס לא דומה לנהיגה ברכב. מהירות של מטוס גבוהה לאין ערוך ממהירות של רכב. גם מערכות ההיגוי והבקרה של מטוס הרבה יותר משוכללות, והן דורשות לשים לב לפרטים רבים. גם אין שום אפשרות באמצע טיסה &#39;לעצור רגע בצד&#39; כדי לנוח או להתרענן. כל הדברים האלה הופכים את הטיסה לדבר הרבה יותר מורכב."},{"note":false,"html":"העקרונות האלה נכונים לא רק לגבי כלי תחבורה. הם תקפים גם לגבי עבודת ה&#39; שלנו. יש תחומים שבהם אנחנו זקוקים לליווי בעיקר בתחילת הדרך, אך בהמשך אנחנו ממשיכים לצעוד בעיקר בכוחות עצמנו. אבל יש תחומים מורכבים שבהם אנחנו זקוקים ל&#39;טייס משנה&#39;. לליווי מתמיד."},{"note":false,"html":"אחד התחומים האלה, ללא ספק, הוא התאווה. אנחנו מתמודדים מול כוח עם עוצמה גדולה מאוד, והמסע הזה שלנו מורכב מאין ספור פרטים. אנחנו צריכים שיהיה שם איתנו עוד מישהו. שיהיה מי שישים לב לנורות האזהרה שאנחנו מפספסים. הוא אולי לא לגמרי &#39;טייס משנה&#39;, הוא לא יכול לקחת את ההגה במקומנו, אבל הוא כן יכול להדריך אותנו צעד אחר צעד איך לצאת ממערבולת שאליה נקלענו. ובמיוחד כשמדובר באדם בעל ניסיון."},{"note":false,"html":"התאווה רוצה אותך לבד איתה בתא הטייס. כדי שלא תשים לב כשאתה מתחיל לצלול. כדי שלא תדע מה לעשות כשאתה בהצפה של דחף וכל השעונים משתוללים. אל תיתן לזה לקרות. תדאג שיהיה איתך טייס משנה. אחד שמבין מה אתה עובר ויודע איך לעזור \u003cspan style=\"font-size:13px;\">(הוא הרי טייס בעצמו…)\u003c/span>. זה יכול להיות רב, חבר קרוב, או אולי קבוצה שמתמודדת יחד. אל תישאר עם זה לבד. תדאג שיהיה איתך טייס משנה!"}]},{"n":13,"title":"תוציא את עצמך ממצרים!","issue":"חיי שרה תשפ\"ז","url":"https://gyenewsletters.netlify.app/drafts/chayei-sarah-5787.html#maamar2","tak":null,"blocks":[{"note":false,"html":"כולנו גדלנו והתחנכנו על הסיפורים של שעבוד בני ישראל במצרים. &quot;בְּכָל דּוֹר וָדוֹר חַיָּב אָדָם לִרְאוֹת אֶת עַצְמוֹ כְּאִלּוּ הוּא יָצָא מִמִּצְרַיִם&quot;. וכידוע סיפורים אלה מסמלים גם את המֵיצָרִים והקשיים שכל אדם מישראל נתון בהם בכל הדורות."},{"note":false,"html":"אז מה בעצם קרה שם במצרים? מה היה כל כך קשה?"},{"note":false,"html":"ברובד הגלוי התשובה היא כמובן העבודה הפיזית הקשה, עבודת הפרך. אולם בספרים הקדושים מבואר שהיה שם גם רובד נפשי: הדיבור של בני ישראל היה בגלות. הדברים אמנם עמוקים, אך המשמעות הפשוטה היא כזו: בני ישראל היו נתונים במצב שמזכיר תינוק שיכול אולי לבכות בקול, אך אינו יכול &#39;לתמלל&#39; את הכאב שלו ולבטא אותו במילים."},{"note":false,"html":"דימוי נוסף ועצוב למצב הזה מובא בפסוק בספר ישעיהו \u003cspan style=\"font-size:13px;\">(נג ז)\u003c/span>: &quot;נִגַּשׂ וְהוּא נַעֲנֶה- עָם שנוגשים בו ומענים אותו, וְלֹא יִפְתַּח פִּיו- אך אינו מסוגל לפתוח את פיו, כַּשֶּׂה לַטֶּבַח יוּבָל- ממש כמו כבש שמובילים אותו לשחיטה מבלי שיאמר דבר, וּכְרָחֵל לִפְנֵי גֹזְזֶיהָ נֶאֱלָמָה- וכמו כבשה שגוזזים את הצמר שלה והיא נהיית אילמת, אינה מסוגלת לדבר&quot;."},{"note":false,"html":"היכולת לְדַבֵּר על דברים היא לא דבר צדדי, היא המהות שלנו כבני אדם. בבריאת האדם נאמר: &quot;וַיְהִי הָאָדָם לְנֶפֶשׁ חַיָּה&quot; \u003cspan style=\"font-size:13px;\">(בראשית ב ז)\u003c/span>. ותרגם אונקלוס &#39;לְרוּחַ מְמַלְּלָא&#39;, נפש מְדַבֶּרֶת. רש&quot;י מציין \u003cspan style=\"font-size:13px;\">(שם)\u003c/span>, שלמרות שגם נפשות בעלי החיים נקראו &#39;נֶפֶשׁ חַיָּה&#39;, בזו של האדם יש יותר חיים, מפני שיש בו את כוח הדיבור. כך גם היא חלוקת הנבראים למדרגות שונות אצל רבותינו הראשונים: דומם, צומח, חי, מְדַבֵּר \u003cspan style=\"font-size:13px;\">(ספר הכוזרי, מאמר ראשון לא-לה)\u003c/span>."},{"note":false,"html":"ואם השתיקה היא חלק מכאב הגלות, היכולת לדבר היא חלק מנחמת הגאולה. כדבריו הידועים של האריז&quot;ל \u003cspan style=\"font-size:13px;\">(פע&quot;ח שער חג המצות פ&quot;א)\u003c/span> שהחג נקרא &#39;פסח&#39; מלשון &#39;פֶּה שָׂח&#39;, פה מְדַבֵּר. היכולת להפוך את הקושי שלנו מכאב שאנחנו נושאים בקול דממה דקה, למשהו שאפשר לבטא במילים, לדבר עליו עם מישהו אחר, הוא התחלה של יציאה לחירות."},{"note":false,"html":"אנחנו ב-GYE זוכים &#39;לְסַפֵּר בִּיצִיאַת מִצְרַיִם&#39; מדי יום. אנחנו פוגשים אנשים ש&#39;סחבו&#39; לבד במשך שנים ארוכות תיק כבד של התמודדויות, ורואים אותם חווים הקלה עצומה כשהם יכולים לחלוק את המשא הזה עם אדם אחר. לפעמים אפילו &#39;שיחת התנעה&#39; אחת עם נציג שלנו מחוללת פלאים, ומביאה אותם לפרקי זמן נקיים שלא הכירו במשך שנים."},{"note":false,"html":"\u003cspan style=\"color:#1c4587; font-weight:700; font-size:19px;\">תוציא את עצמך ממצרים!\u003c/span>"}]}];
+
+  var A = ARTICLES, i = 0;
+  var art = document.getElementById('art'), menu = document.getElementById('menu');
+  function render(k, push){
+    i = Math.max(0, Math.min(A.length - 1, k));
+    var a = A[i];
+    art.innerHTML = '<h2>' + a.title + '</h2>'
+      + '<p class="iss">מתוך <a href="' + a.url + '">' + a.issue + '</a></p>'
+      + (a.tak ? '<div class="tak"><p>' + a.tak + '</p></div>' : '')
+      + a.blocks.map(function(b){ return '<p' + (b.note ? ' class="note"' : '') + '>' + b.html + '</p>'; }).join('');
+    var ls = menu.children;
+    for (var j = 0; j < ls.length; j++) ls[j].className = j === i ? 'on' : '';
+    if (ls[i] && ls[i].scrollIntoView) ls[i].scrollIntoView({block:'nearest'});
+    var bars = document.querySelectorAll('.nav');
+    for (var j = 0; j < bars.length; j++){
+      bars[j].querySelector('.prev').disabled = i === 0;
+      bars[j].querySelector('.next').disabled = i === A.length - 1;
+      bars[j].querySelector('.pos').textContent = (i + 1) + ' מתוך ' + A.length;
+    }
+    if (push) history.replaceState(null, '', '#' + a.n);
+    document.title = a.title + ' | ' + TOPIC;
+  }
+  function go(d, from){
+    render(i + d, true);
+    // דפדוף מהסרגל התחתון קופץ לראש המאמר - אחרת המאמר הבא נפתח באמצעו.
+    if (from === 'bot') art.scrollIntoView({block:'start'});
+  }
+  menu.addEventListener('click', function(e){
+    var a = e.target.closest('a'); if (!a) return;
+    e.preventDefault(); render(+a.dataset.i, true); art.scrollIntoView({block:'start'});
+  });
+  var bars = document.querySelectorAll('.nav');
+  for (var j = 0; j < bars.length; j++){
+    (function(bar, where){
+      bar.querySelector('.prev').addEventListener('click', function(){ go(-1, where); });
+      bar.querySelector('.next').addEventListener('click', function(){ go(1, where); });
+    })(bars[j], bars[j].dataset.where);
+  }
+  // כניסה ישירה למאמר: #<מספר גיליון>. מספר שאינו ברשימה נופל למאמר הראשון.
+  var h = (location.hash || '').replace('#', ''), start = 0;
+  for (var j = 0; j < A.length; j++) if (String(A[j].n) === h) start = j;
+  render(start, false);
+
+</script>
+</body>
+</html>
