@@ -116,9 +116,12 @@
      (#126: הגופן לא זז, וגם כאן לא ייכנס media query שמקטין אותו).
      ⚠ הערה זו יושבת בתוך template literal - בלי גרשיים אחוריות. */
   h2.kriah{margin:0 0 10px;font-size:22px;font-weight:700;color:#1c4587;text-align:center;}
-  .kria{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;}
-  .kria a{flex:1 1 150px;display:block;text-align:center;text-decoration:none;
-          background:#0f6b60;color:#fff;border-radius:7px;padding:14px 10px;
+  /* #1396 - קבוצה בעלת כותרת, **בשורה אחת**: nowrap וחלוקה שווה (flex:1 1 0),
+     ולא flex-wrap עם בסיס 150px - בטלפון שלו שלושה כפתורים כאלה נשברו לשתי שורות. */
+  .khead{margin:0 0 7px;font-size:17px;font-weight:700;color:#6b6252;text-align:center;}
+  .kria{display:flex;flex-wrap:nowrap;gap:10px;margin-bottom:18px;}
+  .kria a{flex:1 1 0;min-width:0;display:block;text-align:center;text-decoration:none;
+          background:#0f6b60;color:#fff;border-radius:7px;padding:14px 8px;
           font-size:22px;font-weight:700;line-height:1.3;}
   .kria a:hover{background:#0b544b;}
   footer{text-align:center;font-size:14px;color:#8a8272;padding:26px 18px 0;line-height:1.8;}
