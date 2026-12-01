@@ -107,6 +107,17 @@
          background:#1c4587;color:#fff;border-radius:7px;padding:18px 14px;
          font-size:22px;font-weight:700;line-height:1.3;}
   .luach:hover{background:#153668;}
+  /* #1382 - "קריאה לפי נושאים", בדף **הציבורי** (*"בארכיון גיליונות לציבורי"*).
+     טורקיז ולא הסגול של .banks ולא הכחול של .luach, **בכוונה**: שלושה סוגי יעד שונים,
+     וצבע זהה מזמין לחיצה שגויה. אותו גופן 22px ואותו ריפוד - משפחה אחת של כפתורים
+     (#126: הגופן לא זז, וגם כאן לא ייכנס media query שמקטין אותו).
+     ⚠ הערה זו יושבת בתוך template literal - בלי גרשיים אחוריות. */
+  h2.kriah{margin:0 0 10px;font-size:22px;font-weight:700;color:#1c4587;text-align:center;}
+  .kria{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;}
+  .kria a{flex:1 1 150px;display:block;text-align:center;text-decoration:none;
+          background:#0f6b60;color:#fff;border-radius:7px;padding:14px 10px;
+          font-size:22px;font-weight:700;line-height:1.3;}
+  .kria a:hover{background:#0b544b;}
   footer{text-align:center;font-size:14px;color:#8a8272;padding:26px 18px 0;line-height:1.8;}
   footer a{color:#1376c8;}
   @media (max-width:520px){header h1{font-size:25px}.ttl{font-size:20px}}
@@ -133,6 +144,15 @@
        alt="רק חזק ואמץ! — העלון השבועי של GYE - ארכיון גיליונות">
 </div>
 <div class="wrap">
+  <h2 class="kriah">קריאה לפי נושאים</h2>
+  <div class="kria">
+    <a href="https://gyenewsletters.netlify.app/archive/kria/motivatzia.html">מוטיבציה</a>
+    <a href="https://gyenewsletters.netlify.app/archive/kria/tichnun.html">תכנון</a>
+    <a href="https://gyenewsletters.netlify.app/archive/kria/kesher.html">קשר</a>
+    <a href="https://gyenewsletters.netlify.app/archive/kria/tzaad-1.html">צעד 1</a>
+    <a href="https://gyenewsletters.netlify.app/archive/kria/tzaad-2.html">צעד 2</a>
+    <a href="https://gyenewsletters.netlify.app/archive/kria/tzaad-3.html">צעד 3</a>
+  </div>
   <div class="srch">
     <input id="q" type="search" autocomplete="off" spellcheck="false"
            placeholder="חיפוש מילים בכל הגיליונות"
