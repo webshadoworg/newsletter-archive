@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>צעד 1 | קריאה לפי נושאים - רק חזק ואמץ!</title>
+<meta name="description" content="צעד 1 - כל המאמרים שפורסמו בעלון השבועי של GYE, לקריאה ברצף ולהורדה.">
+<style>
+  :root{color-scheme:light}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fbf8f2;color:#3d3d3d;direction:rtl;
+       font-family:'Open Sans','Noto Sans Hebrew',Arial,sans-serif;line-height:1.75;}
+  .banner{background:#0e2b4c;text-align:center;line-height:0;}
+  .banner img{width:100%;max-width:760px;height:auto;}
+  .wrap{max-width:760px;margin:0 auto;padding:18px;}
+  .back{display:inline-block;color:#1376c8;text-decoration:none;font-size:15px;margin-bottom:12px;}
+  h1.topic{margin:0 0 4px;font-size:32px;line-height:1.25;color:#1c4587;font-weight:700;}
+  .cnt{margin:0 0 18px;font-size:16px;color:#6a6a6a;}
+  /* כפתור ההורדה - סגול הבית, אותו משקל של כפתורי הארכיון (#126: הגופן לא זז) */
+  .dl{display:block;text-align:center;text-decoration:none;background:#624b78;color:#fff;
+      border-radius:7px;padding:16px 14px;font-size:20px;font-weight:700;margin-bottom:18px;}
+  .dl:hover{background:#523e65;}
+  /* התפריט - נגלל, ולא נערם לאורך כל הדף. הפריט הפעיל מסומן בכחול מלא. */
+  .menu{max-height:230px;overflow-y:auto;border:1px solid #ddd6c8;border-radius:7px;
+        background:#fff;margin-bottom:16px;}
+  .menu a{display:block;padding:11px 14px;text-decoration:none;color:#1c4587;font-size:17px;
+          border-bottom:1px solid #eee7da;}
+  .menu a:last-child{border-bottom:0}
+  .menu a .mn{color:#8a8272;font-size:14px;margin-inline-end:9px;}
+  .menu a.on{background:#1c4587;color:#fff;font-weight:700;}
+  .menu a.on .mn{color:#c9d9ee}
+  /* סרגל הדפדוף - למעלה וגם למטה, כבקשתו */
+  .nav{display:flex;align-items:center;gap:8px;margin:14px 0;}
+  .nav button{flex:1 1 0;background:#1c4587;color:#fff;border:0;border-radius:7px;
+              padding:13px 8px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;}
+  .nav button:disabled{background:#c3cedd;cursor:default;}
+  .nav .pos{flex:0 0 auto;font-size:15px;color:#6a6a6a;min-width:84px;text-align:center;}
+  article{background:#fff;border:1px solid #ddd6c8;border-radius:9px;padding:22px 20px;}
+  article h2{margin:0 0 6px;font-size:28px;line-height:1.3;color:#1c4587;text-align:center;font-weight:700;}
+  article .iss{margin:0 0 22px;font-size:15px;color:#6a6a6a;text-align:center;}
+  article .iss a{color:#1376c8;}
+  article p{margin:0 0 18px;text-align:justify;font-size:18px;}
+  article p:last-child{margin-bottom:0}
+  article strong{color:#1c4587}
+  article a{color:#1376c8}
+  article .tak{background:#f4f8f9;border-right:5px solid #1c4587;padding:14px 18px;margin:0 0 22px;}
+  article .tak p{margin:0;color:#1c4587;font-weight:700;text-align:right;}
+  article p.note{font-size:0.84em;line-height:1.6;color:#6a6a6a;}
+  footer{text-align:center;font-size:14px;color:#8a8272;padding:26px 18px 0;line-height:1.8;}
+  footer a{color:#1376c8}
+  @media (max-width:520px){h1.topic{font-size:26px}article h2{font-size:23px}article p{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="banner">
+  <img src="https://gyenewsletters.netlify.app/images/hebrew-header-archive.png" width="1980"
+       alt="רק חזק ואמץ! — העלון השבועי של GYE - ארכיון גיליונות">
+</div>
+<div class="wrap">
+  <a class="back" href="https://gyenewsletters.netlify.app/archive/">← כל הגיליונות</a>
+  <h1 class="topic">צעד 1</h1>
+  <p class="cnt">4 מאמרים מהמדור &quot;צעדני ואושעה&quot;</p>
+  <a class="dl" href="https://gyenewsletters.netlify.app/files/tzaad-1.pdf">הורדת כל המאמרים ב-PDF</a>
+  <nav class="menu" id="menu">
+    <a href="#1" data-i="0"><span class="mn">גיליון 1</span>דרך חדשה</a>
+    <a href="#2" data-i="1"><span class="mn">גיליון 2</span>אני אלרגי לתאווה!</a>
+    <a href="#3" data-i="2"><span class="mn">גיליון 3</span>המילכוד הכפול</a>
+    <a href="#9" data-i="3"><span class="mn">גיליון 9</span>אני בכלל לא חסר אונים!</a>
+  </nav>
+  <div class="nav" data-where="top">
+    <button class="prev" type="button">הקודם →</button>
+    <span class="pos"></span>
+    <button class="next" type="button">← הבא</button>
+  </div>
+  <article id="art"></article>
+  <div class="nav" data-where="bot">
+    <button class="prev" type="button">הקודם →</button>
+    <span class="pos"></span>
+    <button class="next" type="button">← הבא</button>
+  </div>
+  <footer>
+    לתגובות והצעות: <a href="mailto:shmor.help@gmail.com">shmor.help@gmail.com</a><br>
+    <a href="https://gye.org.il" referrerpolicy="no-referrer" target="_blank">gye.org.il</a>
+  </footer>
+</div>
+<script>
+  var TOPIC = "צעד 1";
+  var ARTICLES = [{"n":1,"title":"דרך חדשה","issue":"שופטים תשפ\"ו","url":"https://gyenewsletters.netlify.app/drafts/hebrew-header-test.html#maamar3","tak":null,"blocks":[{"note":true,"html":"\u003cspan style=\"color:#1c4587; font-weight:700;\">הערה:\u003c/span> מדור זה עוסק בתוכנית 12 הצעדים, \u003cspan class=\"dbr\" style=\"display:none; mso-hide:all;\">\u003cbr>\u003c/span>שמתאימה להתמודדות יומיומית קשה שנחשבת &#39;התמכרות&#39;."},{"note":true,"html":"אם אתם בספק, אתם מוזמנים לפנות לרפאל בטלפון \u003ca href=\"tel:+9720587004152\" style=\"color:#1c4587; text-decoration:none; white-space:nowrap;\">\u003cspan dir=\"ltr\" style=\"unicode-bidi:embed;\">058-7004152\u003c/span>\u003c/a> \u003cspan style=\"white-space:nowrap;\">או במייל \u003ca href=\"mailto:shmor.help@gmail.com\" style=\"color:#1c4587; text-decoration:none;\">\u003cspan dir=\"ltr\" style=\"unicode-bidi:embed;\">shmor.help@gmail.com\u003c/span>\u003c/a>\u003c/span>"},{"note":false,"html":"מעשה באדם שתעה ביער, ובשום אופן לא הצליח למצוא את הדרך החוצה. אחרי ימים רבים של חיפושים, הבחין באדם נוסף מתקרב לקראתו ומיד שאל: &quot;תוכל לומר לי איך יוצאים מהיער?&quot; השיב לו השני: &quot;האמת שאני לא יודע. גם אני תועה כאן זמן רב. אולם דבר אחד אוכל לומר לך בוודאות גמורה: בדרך שבה הלכתי אל תלך. משם בטוח אי אפשר לצאת. בוא נחפש ביחד דרך חדשה&quot;. את המשל הזה היה מספר ה&quot;דברי חיים&quot; מצאנז בחודש אלול. הדרך שהלכנו בה עד עכשיו לא הועילה, ועלינו לחפש דרך חדשה (דרכי חיים, עמ' סז)."},{"note":false,"html":"דברים אלה נכונים במיוחד לגבינו, המכורים לתאווה. ניסינו שוב ושוב את כל הדרכים המוכרות לנו כדי להפסיק, אבל אף אחת מהן לא עבדה לאורך זמן. לא משנה כמה הבנו את חומרת העניין, וכמה זה פגע בכל תחומי החיים שלנו, בסופו של דבר מצאנו את עצמנו שוב באותה נקודה. וזה עוד במקרה הטוב. פעמים רבות המצב רק הלך והחמיר: התדירות עלתה ומצאנו את עצמנו עוברים גבולות נוספים ועושים דברים שמעולם לא חשבנו שנגיע אליהם. באופן מוזר, שקשה להסביר למי שלא חווה זאת בעצמו, גם כשברגע האמת היינו מודעים היטב לתוצאות, זה לא הצליח לעצור אותנו."},{"note":false,"html":"להתמכרות יש מאפיינים רבים. אחד מהם הוא ההכחשה. כמכורים אנחנו יכולים לעבור שנים רבות (ואפילו חיים שלמים!) בלי להכיר בכך שזה המצב, ולהמשיך לנסות את אותם פתרונות ישנים, למרות שבתוך תוכנו אנחנו כבר יודעים שעבורנו הם לא עובדים. בהקשר לכך ישנו משפט חריף המיוחס לאלברט איינשטיין: &quot;לעשות את אותו הדבר שוב ושוב, ולצפות לתוצאות שונות היא צורה של חוסר שפיות&quot;. חוסר השפיות הזה הוא בהחלט חלק מהתמכרות."},{"note":false,"html":"קשה להיות כנים עם עצמנו. קשה להודות שלא משנה מה אנחנו מנסים לעשות זה לא באמת עובד. זה גם מעורר תחושה של כישלון צורב. אבל זה בדיוק המפתח להצלחה. זהו הצעד הראשון של תוכנית 12 הצעדים: &quot;הודינו שאנו חסרי אונים מול התאווה - שחיינו הפכו בלתי אפשריים לניהול&quot;. לא משנה מה עשינו, לא הצלחנו לנצח את התאווה. כל תחומי החיים שלנו נפגעו מכך, עד שניהול תקין שלהם הפך עבורנו לבלתי אפשרי."},{"note":false,"html":"מקובל לומר שמתוך 12 הצעדים, הצעד הראשון הוא היסוד שעליו עומד כל הבניין. זהו הצעד היחיד שצריך לעשות ממש בשלמות של 100%. זה קצת כמו לבנות סכר שיעמוד בפני זרם מים עוצמתי: אם יהיו בו סדקים קטנים, המים יצליחו לפרוץ אותו. רק אם האטימה תהיה מוחלטת, המים יחפשו כיוון אחר. אם לא נוותר לגמרי על הפתרונות הישנים, נמשיך להשלות את עצמנו שוב ושוב. אבל עכשיו אנחנו יוצאים לדרך חדשה!"}]},{"n":2,"title":"אני אלרגי לתאווה!","issue":"כי תצא תשפ\"ו","url":"https://gyenewsletters.netlify.app/drafts/ki-tetze-5786.html#maamar3","tak":null,"blocks":[{"note":true,"html":"\u003cspan style=\"color:#1c4587; font-weight:700;\">הערה:\u003c/span> מדור זה עוסק בתוכנית 12 הצעדים, \u003cspan class=\"dbr\" style=\"display:none; mso-hide:all;\">\u003cbr>\u003c/span>שמתאימה להתמודדות יומיומית קשה שנחשבת &#39;התמכרות&#39;."},{"note":true,"html":"אם אתם בספק, אתם מוזמנים לפנות לרפאל בטלפון \u003ca href=\"tel:+9720587004152\" style=\"color:#1c4587; text-decoration:none; white-space:nowrap;\">\u003cspan dir=\"ltr\" style=\"unicode-bidi:embed;\">058-7004152\u003c/span>\u003c/a> \u003cspan style=\"white-space:nowrap;\">או במייל \u003ca href=\"mailto:shmor.help@gmail.com\" style=\"color:#1c4587; text-decoration:none;\">\u003cspan dir=\"ltr\" style=\"unicode-bidi:embed;\">shmor.help@gmail.com\u003c/span>\u003c/a>\u003c/span>"},{"note":false,"html":"בשבוע \u003ca href=\"https://gyenewsletters.netlify.app/drafts/hebrew-header-test.html#maamar3\" target=\"_blank\" style=\"color:#1376c8; text-decoration:underline;\">שעבר\u003c/a> תיארנו את התופעה הנפשית המוזרה שנקראת התמכרות. אנחנו צורכים תאווה למרות שאנחנו מבינים היטב את ההשלכות העתידיות הקשות, ואפילו כבר לא כל כך נהנים מהשימוש הכפייתי. בשבוע הזה ובשבוע הבא נצלול קצת יותר לעומק, ונסביר כיצד פועלת ההתמכרות ולמה בעצם כל כך קשה לצאת ממנה."},{"note":false,"html":"המנגנון ההרסני של ההתמכרות פועל בשני אזורים: הגוף והנפש. השבוע נעסוק במה שקורה \u003cspan style=\"color:#1c4587; font-weight:700;\">בגוף\u003c/span>, ולשם דוגמא נתייחס כאן למה שקורה אצל המכור לאלכוהול. כשאדם רגיל שותה אלכוהול, הוא צורך כמות שתגרום לו הנאה. בשלב כלשהו מתחילה להתעורר אצלו תחושה ש\"זה כבר יותר מדי\", תחושה של סחרחורת וחוסר שליטה. הוא מרגיש עם זה לא נוח וזה גורם לו להפסיק. \u003cspan style=\"color:#1c4587; font-weight:700;\">שימו לב: הוא לא צריך להיאבק בעצמו בשביל זה\u003c/span>, הוא פשוט קיבל את שלו, ולא רוצה יותר. זוהי תגובה רגילה של הגוף לשתיית אלכוהול."},{"note":false,"html":"אבל מה קורה אצל המכור? פעמים רבות, באופן מוזר, תחושת חוסר השליטה דוחפת אותו \"להתחפר\" עוד יותר באלכוהול, והרבה יותר עמוק ממה שתכנן. הוא חשב שהוא ימזוג לעצמו רק כוסית אחת, אבל אז הוא מוצא את עצמו שותה את כל הבקבוק(ים)! לפני ששתה הוא הרגיש רצון לשתות, אבל אחר כך זה הפך לצורך שרק הלך והתגבר והוביל אותו למחוזות פרועים שבכלל לא דמיין למצוא את עצמו בהם. דבר דומה קורה אצלנו, המכורים לתאווה. אנחנו חושבים שנשתמש בה הפעם רק קצת ורק לזמן קצר, ואז פתאום מוצאים את עצמנו בשרשרת נפילות, הרבה יותר רחוק ממה שהתכוונו."},{"note":false,"html":"התופעה הזו דומה לאלרגיה. אם אני אוכל חבילת בוטנים יהיה לי מקסימום כאב בטן. אבל אם מי שאלרגי לבוטנים אוכל אפילו קצת במבה, פתאום יש לו פריחה בכל הגוף וקוצר נשימה. הגוף שלו מגיב אחרת לבוטנים. והגוף שלנו מגיב אחרת לתאווה. אם אנחנו צורכים אפילו קצת, יש תופעות לוואי קשות, שלא קיימות אצל אנשים רגילים. המכור לתאווה אף פעם לא יכול לצרוך בביטחון תאווה. \u003cspan style=\"color:#1c4587; font-weight:700;\">אתה יודע איפה זה מתחיל, ואין לך מושג איפה זה נגמר.\u003c/span> וכל זה רק מה שקורה \u003cspan style=\"color:#1c4587; font-weight:700;\">בגוף\u003c/span> של המכור. עדיין לא התחלנו לדבר על מה שקורה \u003cspan style=\"color:#1c4587; font-weight:700;\">בנפש\u003c/span> שלו, ועל כך - בשבוע הבא."},{"note":true,"html":"\u003cspan style=\"color:#1c4587; font-weight:700;\">הערה:\u003c/span> הדברים שנכתבו כאן אינם בהכרח מדויקים מבחינה מדעית. הם באו בעיקר כדי לסייע בתיאור מצבי הנפש של המכור."}]},{"n":3,"title":"המילכוד הכפול","issue":"כי תבוא תשפ\"ו","url":"https://gyenewsletters.netlify.app/drafts/ki-tavo-5786.html#maamar3","tak":null,"blocks":[{"note":true,"html":"\u003cspan style=\"color:#1c4587; font-weight:700;\">הערה:\u003c/span> מדור זה עוסק בתוכנית 12 הצעדים, \u003cspan class=\"dbr\" style=\"display:none; mso-hide:all;\">\u003cbr>\u003c/span>שמתאימה להתמודדות יומיומית קשה שנחשבת &#39;התמכרות&#39;."},{"note":true,"html":"אם אתם בספק, אתם מוזמנים לפנות לרפאל בטלפון \u003ca href=\"tel:+9720587004152\" style=\"color:#1c4587; text-decoration:none; white-space:nowrap;\">\u003cspan dir=\"ltr\" style=\"unicode-bidi:embed;\">058-7004152\u003c/span>\u003c/a> \u003cspan style=\"white-space:nowrap;\">או במייל \u003ca href=\"mailto:shmor.help@gmail.com\" style=\"color:#1c4587; text-decoration:none;\">\u003cspan dir=\"ltr\" style=\"unicode-bidi:embed;\">shmor.help@gmail.com\u003c/span>\u003c/a>\u003c/span>"},{"note":false,"html":"בשבוע \u003ca href=\"https://gyenewsletters.netlify.app/drafts/ki-tetze-5786.html#maamar3\" target=\"_blank\" style=\"color:#1376c8; text-decoration:underline;\">שעבר\u003c/a> התייחסנו למה שקורה \u003cspan style=\"color:#1c4587; font-weight:700;\">בגוף שלנו\u003c/span>. אצל אדם רגיל שצורך תאווה מתעוררת בשלב כלשהו תחושה לא נוחה שגורמת לו להפסיק ללא מאבק פנימי. אבל באופן מוזר, אצלנו המכורים, התחושה שאנחנו מאבדים שליטה דווקא דוחפת אותנו &quot;להתחפר&quot; בתאווה, הרבה יותר ממה שתכננו מראש. זה קורה בגלל שאנחנו &quot;אלרגיים&quot; לתאווה, והגוף שלנו מגיב אליה אחרת מאשר אנשים רגילים. אנחנו לא יכולים אף פעם לצרוך תאווה בצורה &quot;בטוחה&quot; ולשלוט בכמויות. אנחנו רק יודעים איפה זה מתחיל, אבל אין לנו מושג איפה זה ייגמר."},{"note":false,"html":"כעת נתייחס למה שקורה \u003cspan style=\"color:#1c4587; font-weight:700;\">בנפש שלנו\u003c/span>. נפש של מכור היא חסרת שקט, נפש לא רגועה. בתחילת ההחלמה, לפעמים קצת קשה לנו להכיר בזה. אבל אחרי תקופה מסוימת של נקיות, בדרך כלל המצב הזה, שהדחקנו באמצעות שימוש בתאווה - צף ועולה. הדבר היחיד שאנחנו מכירים כדי להרגיע תחושות כאלה היא התאווה. אבל כל זה עדיין לא לגמרי מצליח להסביר: למה אנחנו שוב ושוב חוזרים לשם? הרי אנחנו חווים סבל והשפלה שרק הולכים וגדלים!"},{"note":false,"html":"\u003cspan style=\"color:#1c4587; font-weight:700;\">מה שקורה הוא, שיש לנו בראש מחשבה לא הגיונית, שמצליחה להשליך הצידה את כל המחשבות האחרות\u003c/span>. פעם בכמה זמן תהיה לנו מחשבה ש&quot;הפעם זה יהיה אחרת&quot; ונצליח לעצור בזמן. הפעם נצליח &quot;ליהנות קצת&quot; בלי לשלם את המחיר של &quot;לסבול הרבה&quot;. המחשבה הזאת תופסת את הבמה ונותנת את הטון, ובסופו של דבר היא תגרום לנו לחזור לשם, ולא משנה כמה סבלנו. הזיכרונות הכואבים לא מספיק חיים אצלנו כדי לעצור את זה."},{"note":false,"html":"זהו המילכוד הכפול שהמכור נתון בו. הבעיה של הגוף, שמאבד שליטה על כמויות הצריכה של התאווה, נראית אולי כמו הבעיה המרכזית שלנו, אבל היא באמת הבעיה הקטנה. מי שאלרגי לבוטנים פשוט לא אוכל במבה. ומי שאלרגי לתאווה פשוט לא צורך אותה. אבל מה קורה כשמי שאלרגי לבוטנים, גם אובססיבי לבוטנים - חושב עליהם כל היום בצורות שונות ומשונות, וכל פעם בטוח ש&quot;יהיה בסדר&quot;? זו כבר בעיה של הנפש, \u003cspan style=\"color:#1c4587; font-weight:700;\">וזו הבעיה הגדולה - האובססיה של המחשבה, ולא האלרגיה של הגוף.\u003c/span>"},{"note":false,"html":"בספר הגדול (ספר הבסיס לתוכניות 12 הצעדים) מובא משל קיצוני שממחיש זאת היטב: אדם שיש לו תאווה לחצות את הכביש המהיר רגע לפני שמכוניות עוברות בו. בהתחלה הוא יוצא מזה בשלום, אבל לאט לאט הוא עובר תאונות יותר ויותר קשות. הוא רק יוצא מבית החולים, וכבר רץ שוב לכביש. אשתו מתגרשת ממנו, כולם צוחקים עליו, והוא בשום אופן לא מצליח להוציא את ה&quot;דיבוק&quot; הזה מראשו."},{"note":false,"html":"ההודאה באמת הזאת, שזה המצב אצלי, שאני אכן נמצא בתוך המילכוד הזה, &quot;שאנו חסרי אונים מול התאווה&quot; היא הצעד הראשון להחלמה."},{"note":true,"html":"\u003cspan style=\"color:#1c4587; font-weight:700;\">הערה:\u003c/span> הדברים שנכתבו כאן אינם בהכרח מדויקים מבחינה מדעית. הם באו בעיקר כדי לסייע בתיאור מצבי הנפש של המכור."}]},{"n":9,"title":"אני בכלל לא חסר אונים!","issue":"בראשית תשפ\"ז","url":"https://gyenewsletters.netlify.app/drafts/bereishit-5787.html#maamar3","tak":null,"blocks":[{"note":true,"html":"\u003cspan style=\"color:#1c4587; font-weight:700;\">הערה:\u003c/span> מדור זה עוסק בתוכנית 12 הצעדים, \u003cspan class=\"dbr\" style=\"display:none; mso-hide:all;\">\u003cbr>\u003c/span>שמתאימה להתמודדות יומיומית קשה שנחשבת &#39;התמכרות&#39;."},{"note":true,"html":"אם אתם בספק, אתם מוזמנים לפנות לרפאל בטלפון \u003ca href=\"tel:+9720587004152\" style=\"color:#1c4587; text-decoration:none; white-space:nowrap;\">\u003cspan dir=\"ltr\" style=\"unicode-bidi:embed;\">058-7004152\u003c/span>\u003c/a> \u003cspan style=\"white-space:nowrap;\">או במייל \u003ca href=\"mailto:shmor.help@gmail.com\" style=\"color:#1c4587; text-decoration:none;\">\u003cspan dir=\"ltr\" style=\"unicode-bidi:embed;\">shmor.help@gmail.com\u003c/span>\u003c/a>\u003c/span>"},{"note":false,"html":"עם החזרה לשגרה של &#39;אחרי החגים&#39;, אנחנו מתחילים גם שנה חדשה של התמודדות. לפעמים מקנן אצלנו החשש מחזרה למעגל הנפילות הכואב והמוכר. זו הזדמנות טובה לברר את המשמעות של מושג יסודי וחשוב בתוכנית 12 הצעדים - המושג &#39;חוסר אונים&#39;."},{"note":false,"html":"למרבה הצער, חברים רבים טועים בהבנת המושג הזה. פעמים רבות זה קורה אפילו כשמשתתפים בתוכנית כבר תקופה ממושכת. זה פוגע כמובן גם באפשרות להישאר נקיים לאורך זמן, כי אם אנחנו רוצים לבנות בניין בר-קיימא, אנחנו חייבים להניח נכון את היסודות שלו."},{"note":false,"html":"לביטוי &#39;חוסר אונים&#39; יש צליל כזה של אדם לא-יוצלח, חסר ישע ו&#39;שליימזל&#39;. סוג של אדם אובד עצות, שאין לו שמץ של מושג מה לעשות בקשר לבעיה שלו. זו אולי הסיבה לכך שחברים חדשים רבים מתקשים להודות שהם חסרי אונים. הם מרגישים כאילו דורשים מהם להדביק על עצמם תווית משפילה. אך התחושות האלה נובעות מחוסר הבנה מוחלט."},{"note":false,"html":"כדי לבדוק מהו באמת &#39;חוסר אונים&#39; נצטרך קודם כל לבדוק מה הם ה&#39;אונים&#39; האלה שחסרים לנו. אונים הם &#39;כוחות&#39;. יעקב אבינו קורא לראובן בנו הבכור &#39;כּוֹחִי וְרֵאשִׁית אוֹנִי&#39; \u003cspan style=\"font-size:13px;\">(בראשית מט ג)\u003c/span>, והמפרשים מסבירים ש&#39;אוֹן&#39; פירושו כוח. כך הוא גם פירוש הפסוק &#39;נוֹתֵן לַיָּעֵף כֹּחַ וּלְאֵין אוֹנִים עׇצְמָה יַרְבֶּה&#39; \u003cspan style=\"font-size:13px;\">(ישעיהו מ כט)\u003c/span>. הקב&quot;ה נותן כוח למי שעייף, ולמי שאין לו &#39;אונים&#39;, אין לו כוח, הוא נותן עוצמה \u003cspan style=\"font-size:13px;\">(שגם היא מילה נרדפת לכוח)\u003c/span>."},{"note":false,"html":"זו גם משמעות המילה בצעד הראשון, שנכתב במקורו באנגלית. &#39;powerless&#39; פירושו &#39;חסר כוח&#39;. המתרגמים אולי התכוונו להיות ספרותיים כשבחרו לתרגם &#39;חסר אונים&#39;, אבל לא מספיק הביאו בחשבון את ההקשר השלילי של הביטוי, ואת הבלבול הגדול שהוא עלול ליצור."},{"note":false,"html":"\u003cspan style=\"color:#1c4587; font-weight:700;\">חוסר אונים לא אומר שאני לא יודע מה צריך לעשות. זה רק אומר שאין בתוכי את הכוחות הדרושים כדי לבצע את זה.\u003c/span> אם יש לי כאבי שיניים חזקים - אני חסר אונים. אני הרי לא רופא שיניים, ואני לא יכול לעשות לעצמי טיפול שורש. אם יש לי תקלה ברכב - אני חסר אונים. אני אמנם יודע שצריך לתקן את הרכב, אבל אין בתוכי את הכוחות הדרושים לכך, כי אני לא מכונאי רכב."},{"note":false,"html":"אז מה אני עושה במצבים כאלה? זה פשוט מאוד. אני פונה למי שכן יש לו את הכוח לטפל בזה. אבל שימו לב: עצם האפשרות שלי לפנות אליו, מתחילה בהכרה הברורה שאני עצמי חסר אונים, שבי אין את הכוחות האלה. אני לא נעלב או נפגע מזה שאני לא רופא שיניים או מכונאי רכב. אני פשוט מכיר בעובדה הזו. אם אנסה לטפל בעצמי בשיניים או ברכב, זה כנראה לא יעבוד, אבל הרבה יותר חמור מכך - זה לא יאפשר לי לפנות למי שבאמת כן מתמחה בזה, כי &quot;הרי אני בעצמי כבר עובד על זה&quot;."},{"note":false,"html":"כשאנחנו אומרים שאנחנו חסרי אונים מול התאווה, זה בכלל לא אומר שאנחנו אנשים טיפשים שלא יודעים מה צריך לעשות. אנחנו יכולים אפילו להיות מרצים בכירים בנושא, ובין נפילה לנפילה - גם להציע לכולם פתרונות מצוינים. הבעייה היא שאין בתוכנו את הכוח לבצע בעקביות את הפתרונות האלה. \u003cspan style=\"color:#1c4587; font-weight:700;\">מה שחסר לנו הוא לא ידע - אפילו לא הידע הנכון, אלא כוח ויכולת עמידה בפני התאווה.\u003c/span> \u003cspan style=\"color:#1c4587; font-weight:700;\">וכל עוד אנחנו ממשיכים להתכחש לכך, לא נוכל לפנות למי שבאמת יכול לעזור.\u003c/span>"},{"note":false,"html":"בשונה מאנשים אחרים, שיש בתוכם את הכוח להתגבר לאורך זמן, הניסיון המר שלנו הוכיח שבתוכנו זה לא קיים, לפחות לא באופן עקבי. גם רבנים ואנשי מקצוע, גדולים ככל שיהיו, לא הצליחו &#39;לשתול&#39; בתוכנו את הכוח הזה. אז מה עושים? אנחנו פונים לקב&quot;ה, שהוא &#39;רוֹב אוֹנִים וְאַמִּיץ כֹּחַ&#39; \u003cspan style=\"font-size:13px;\">(ישעיהו מ כו)\u003c/span>. יש לו את הכוחות הדרושים כדי לשמור אותנו נקיים, והוא בעצם היחיד שיכול לעזור לנו לעבור את הגל ואת הים הסוער כולו."},{"note":false,"html":"ולסיכום חשוב לחדד ולהדגיש: אולי לא מתחשק לנו לעבוד צעדים, ללכת לקבוצה, או להתקשר לחבר. אבל בנקודה הזאת אנחנו בפירוש לא חסרי אונים. &#39;אין לי כוח&#39; בהקשר הזה הוא רק ביטוי של התחמקות. אנחנו כן יכולים להכריח את עצמנו לעשות את הפעולות הנדרשות כדי לחבר אותנו לאותה דרך חיים של פנייה לקב&quot;ה, לדרך של הצעדים שמשאירה אותנו נקיים."},{"note":false,"html":"אנחנו חסרי אונים מול התאווה,\u003cbr class=\"kbr\" style=\"display:none;\"> אבל לא מול פעולות ההחלמה!!!"}]}];
+
+  var A = ARTICLES, i = 0;
+  var art = document.getElementById('art'), menu = document.getElementById('menu');
+  function render(k, push){
+    i = Math.max(0, Math.min(A.length - 1, k));
+    var a = A[i];
+    art.innerHTML = '<h2>' + a.title + '</h2>'
+      + '<p class="iss">מתוך <a href="' + a.url + '">' + a.issue + '</a></p>'
+      + (a.tak ? '<div class="tak"><p>' + a.tak + '</p></div>' : '')
+      + a.blocks.map(function(b){ return '<p' + (b.note ? ' class="note"' : '') + '>' + b.html + '</p>'; }).join('');
+    var ls = menu.children;
+    for (var j = 0; j < ls.length; j++) ls[j].className = j === i ? 'on' : '';
+    if (ls[i] && ls[i].scrollIntoView) ls[i].scrollIntoView({block:'nearest'});
+    var bars = document.querySelectorAll('.nav');
+    for (var j = 0; j < bars.length; j++){
+      bars[j].querySelector('.prev').disabled = i === 0;
+      bars[j].querySelector('.next').disabled = i === A.length - 1;
+      bars[j].querySelector('.pos').textContent = (i + 1) + ' מתוך ' + A.length;
+    }
+    if (push) history.replaceState(null, '', '#' + a.n);
+    document.title = a.title + ' | ' + TOPIC;
+  }
+  function go(d, from){
+    render(i + d, true);
+    // דפדוף מהסרגל התחתון קופץ לראש המאמר - אחרת המאמר הבא נפתח באמצעו.
+    if (from === 'bot') art.scrollIntoView({block:'start'});
+  }
+  menu.addEventListener('click', function(e){
+    var a = e.target.closest('a'); if (!a) return;
+    e.preventDefault(); render(+a.dataset.i, true); art.scrollIntoView({block:'start'});
+  });
+  var bars = document.querySelectorAll('.nav');
+  for (var j = 0; j < bars.length; j++){
+    (function(bar, where){
+      bar.querySelector('.prev').addEventListener('click', function(){ go(-1, where); });
+      bar.querySelector('.next').addEventListener('click', function(){ go(1, where); });
+    })(bars[j], bars[j].dataset.where);
+  }
+  // כניסה ישירה למאמר: #<מספר גיליון>. מספר שאינו ברשימה נופל למאמר הראשון.
+  var h = (location.hash || '').replace('#', ''), start = 0;
+  for (var j = 0; j < A.length; j++) if (String(A[j].n) === h) start = j;
+  render(start, false);
+
+</script>
+</body>
+</html>
