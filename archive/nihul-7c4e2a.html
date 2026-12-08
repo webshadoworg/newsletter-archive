@@ -30,6 +30,12 @@
   .links a{color:#1376c8;text-decoration:none;font-weight:700;}
   .links a:hover{text-decoration:underline}
   .links span{color:#b8b0a0;margin:0 9px;}
+  /* #6128: הקישור היחיד בשורה שאינו קיים בדף הציבורי, ולכן הוא נושא את הכחול הכהה
+     של .luach ולא את כחול הקישורים - אותו קוד צבע לכלי עבודה פנימי בכל הדף. אין כאן
+     ממד חדש: הצבע מסמן "פנימי", כמו בכפתורים שמעל.
+     ⚠ בלי התווית עצמה בהערה הזאת: גיליון הסגנון משותף לשני הדפים, והערת CSS שורדת גם
+     את verify-live (שמסיר הערות HTML בלבד) - שער הדליפה היה סופר את המילה שלי. */
+  .links a.gm{color:#1c4587;}
   .secs{margin:9px 0 0;padding:0;list-style:none;font-size:15px;color:#4b4437;line-height:1.85;}
   .secs li:before{content:"— ";color:#6fcac0;}
   /* #670: כל שורה לחיצה ומפנה לעוגן המאמר בגיליון. צבע הקישור של המותג, בלי bold -
@@ -167,7 +173,7 @@
     <div class="card">
       <span class="num">גיליון 18</span><span class="ttl">מקץ תשפ&quot;ז</span><span class="tag draft">בעבודה</span>
       <p class="date">שבת, 12 בדצמבר 2026</p>
-      <p class="links"><a href="https://gyenewsletters.netlify.app/drafts/miketz-5787.html" target="_blank">קריאת הגיליון</a></p>
+      <p class="links"><a href="https://gyenewsletters.netlify.app/drafts/miketz-5787.html" target="_blank">קריאת הגיליון</a><span>|</span><a class="gm" href="https://gyenewsletters.netlify.app/drafts/gmail-view.html?g=18" target="_blank">תצוגת ג'ימייל</a></p>
       <ul class="secs"><li><a href="https://gyenewsletters.netlify.app/drafts/miketz-5787.html#maamar1" target="_blank">המאור שבה - אֶחָד הוּא</a></li><li><a href="https://gyenewsletters.netlify.app/drafts/miketz-5787.html#maamar2" target="_blank">מתוק לנפש - תדליק את הנר שלך!</a></li><li><a href="https://gyenewsletters.netlify.app/drafts/miketz-5787.html#maamar3" target="_blank">צעדני ואושעה - (טרם נכתב)</a></li></ul>
       <p class="prog">2 מתוך 3 מדורים נכתבו</p>
     </div>
