@@ -13,7 +13,7 @@ a{color:#1a73e8}
 
 /* פס הכלים העליון של ג'ימייל */
 .bar{display:flex;align-items:center;gap:14px;padding:8px 14px;background:#f6f8fc;position:sticky;top:0;z-index:5}
-.burger{font-size:20px;color:#5f6368;line-height:1}
+.burger{display:flex;align-items:center;color:#5f6368}
 .logo{display:flex;align-items:center;gap:6px;font-size:22px;color:#5f6368;letter-spacing:.3px}
 .srch{flex:1;display:flex;align-items:center;gap:10px;background:#eaf1fb;border-radius:8px;padding:9px 14px;color:#5f6368;font-size:15px;max-width:620px}
 .ava{width:32px;height:32px;border-radius:50%;background:#1c4587;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex:none}
@@ -34,12 +34,13 @@ a{color:#1a73e8}
 .who{flex:1;min-width:0}
 .who b{font-size:14px}
 .who .addr,.who .to{color:#5f6368;font-size:13px}
+.who .to svg{vertical-align:-3px}
 .when{color:#5f6368;font-size:13px;white-space:nowrap}
 .body{padding-top:16px}
 iframe{width:100%;border:0;display:block;min-height:1200px;background:#fff}
 .clip{margin-top:14px;padding:10px 14px;background:#f1f3f4;border-radius:8px;font-size:13px;color:#5f6368}
 .acts{display:flex;gap:10px;padding-top:18px}
-.btn{border:1px solid #dadce0;border-radius:999px;padding:8px 22px;font:inherit;font-size:14px;color:#3c4043;background:#fff;cursor:default}
+.btn{display:flex;align-items:center;gap:7px;border:1px solid #dadce0;border-radius:999px;padding:8px 22px;font:inherit;font-size:14px;color:#3c4043;background:#fff;cursor:default}
 
 /* תצוגת התיבה */
 .inbox{background:#fff;border-radius:16px;margin:0 14px;overflow:hidden;box-shadow:0 1px 2px rgba(60,64,67,.3)}
@@ -50,7 +51,7 @@ iframe{width:100%;border:0;display:block;min-height:1200px;background:#fff}
 .ir .sub{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ir .snip{color:#5f6368;font-weight:400}
 .ir .dt{color:#5f6368;font-weight:400;font-size:12px;white-space:nowrap}
-.star{color:#dadce0}
+.star{display:flex;align-items:center;flex:none}
 
 @media (max-width:680px){
   .logo span,.srch,.burger{display:none}
@@ -69,14 +70,14 @@ iframe{width:100%;border:0;display:block;min-height:1200px;background:#fff}
 <div class="wrap">
 
   <div class="bar">
-    <div class="burger">&#9776;</div>
+    <div class="burger"><svg width="20" height="20" viewBox="0 0 24 24" fill="#5f6368" aria-hidden="true"><path d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/></svg></div>
     <div class="logo"><svg width="26" height="20" viewBox="0 0 52 40" aria-hidden="true">
 <path fill="#4285f4" d="M4 40h8V20L0 11v25a4 4 0 0 0 4 4z"/>
 <path fill="#34a853" d="M40 40h8a4 4 0 0 0 4-4V11l-12 9z"/>
 <path fill="#fbbc04" d="M40 4v16l12-9V6c0-4.5-5.1-7.1-8.7-4.4z"/>
 <path fill="#ea4335" d="M12 20V4l14 10.5L40 4v16L26 30.5z"/>
 <path fill="#c5221f" d="M0 6v5l12 9V4L8.7 1.6C5.1-1.1 0 1.5 0 6z"/></svg><span>Gmail</span></div>
-    <div class="srch">&#128269; חפש בהודעות אימייל</div>
+    <div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="#5f6368" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5zM10 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg><span>חפש בהודעות אימייל</span></div>
     <div class="ava">ר</div>
   </div>
 
@@ -118,7 +119,7 @@ iframe{width:100%;border:0;display:block;min-height:1200px;background:#fff}
       <div class="ava">G</div>
       <div class="who">
         <b>GYE - רק חזק ואמץ!</b> <span class="addr">&lt;shmor.help@gmail.com&gt;</span><br>
-        <span class="to">אליי &#9662;</span>
+        <span class="to">אליי <svg width="14" height="14" viewBox="0 0 24 24" fill="#5f6368" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></span>
       </div>
       <div class="when" id="when"></div>
     </div>
@@ -128,8 +129,8 @@ iframe{width:100%;border:0;display:block;min-height:1200px;background:#fff}
         &#8211; ג'ימייל קוטע הודעה מעל 102KB</div>
     </div>
     <div class="acts">
-      <div class="btn">&#8617; השב</div>
-      <div class="btn">&#8618; העבר</div>
+      <div class="btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="#3c4043" aria-hidden="true"><path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/></svg> השב</div>
+      <div class="btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="#3c4043" aria-hidden="true"><path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/></svg> העבר</div>
     </div>
   </div>
 
@@ -163,7 +164,7 @@ function render(n) {
 function inbox() {
   document.getElementById('inbox').innerHTML = ROWS.map(function (r) {
     return '<div class="ir new" data-n="' + r.n + '">' +
-      '<span class="star">&#9734;</span>' +
+      '<span class="star"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9aa0a6" stroke-width="1.6" aria-hidden="true"><path d="M12 17.3l-5.5 3.3 1.5-6.3-4.9-4.2 6.4-.5L12 3.5l2.5 6.1 6.4.5-4.9 4.2 1.5 6.3z"/></svg></span>' +
       '<span class="snd">' + 'GYE - רק חזק ואמץ!' + '</span>' +
       '<span class="sub">' + r.s + ' <span class="snip"></span></span>' +
       '<span class="line2">' + r.s + '</span>' +
