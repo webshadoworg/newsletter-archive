@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>העלון כפי שהוא נקרא בג'ימייל</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fc;font-family:'Open Sans','Arial Hebrew',Arial,sans-serif;color:#202124}
+a{color:#1a73e8}
+.wrap{max-width:1100px;margin:0 auto;padding:0 0 60px}
+
+/* פס הכלים העליון של ג'ימייל */
+.bar{display:flex;align-items:center;gap:14px;padding:8px 14px;background:#f6f8fc;position:sticky;top:0;z-index:5}
+.burger{font-size:20px;color:#5f6368;line-height:1}
+.logo{display:flex;align-items:center;gap:6px;font-size:22px;color:#5f6368;letter-spacing:.3px}
+.srch{flex:1;display:flex;align-items:center;gap:10px;background:#eaf1fb;border-radius:8px;padding:9px 14px;color:#5f6368;font-size:15px;max-width:620px}
+.ava{width:32px;height:32px;border-radius:50%;background:#1c4587;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex:none}
+
+/* בורר הגיליון - שלי, לא של ג'ימייל */
+.pick{background:#fff;border:1px solid #dadce0;border-radius:10px;margin:10px 14px;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px;color:#5f6368}
+.pick select{font:inherit;padding:6px 10px;border:1px solid #dadce0;border-radius:6px;background:#fff;color:#202124}
+.tabs{display:flex;gap:6px;margin-right:auto}
+.tab{border:1px solid #dadce0;background:#fff;border-radius:999px;padding:6px 14px;font:inherit;color:#5f6368;cursor:pointer}
+.tab[aria-selected="true"]{background:#d3e3fd;border-color:#d3e3fd;color:#0b57d0;font-weight:700}
+.note{font-size:12px;color:#80868b}
+
+/* כרטיס ההודעה */
+.card{background:#fff;border-radius:16px;margin:0 14px;padding:20px 24px 28px;box-shadow:0 1px 2px rgba(60,64,67,.3)}
+.subj{font-size:22px;font-weight:400;margin:0 0 14px;line-height:1.4}
+.chip{display:inline-block;font-size:12px;background:#e8eaed;color:#5f6368;border-radius:4px;padding:2px 8px;margin-right:8px;vertical-align:middle}
+.hdr{display:flex;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid #f1f3f4}
+.who{flex:1;min-width:0}
+.who b{font-size:14px}
+.who .addr,.who .to{color:#5f6368;font-size:13px}
+.when{color:#5f6368;font-size:13px;white-space:nowrap}
+.body{padding-top:16px}
+iframe{width:100%;border:0;display:block;min-height:1200px;background:#fff}
+.clip{margin-top:14px;padding:10px 14px;background:#f1f3f4;border-radius:8px;font-size:13px;color:#5f6368}
+.acts{display:flex;gap:10px;padding-top:18px}
+.btn{border:1px solid #dadce0;border-radius:999px;padding:8px 22px;font:inherit;font-size:14px;color:#3c4043;background:#fff;cursor:default}
+
+/* תצוגת התיבה */
+.inbox{background:#fff;border-radius:16px;margin:0 14px;overflow:hidden;box-shadow:0 1px 2px rgba(60,64,67,.3)}
+.ir{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #f1f3f4;font-size:14px;cursor:pointer}
+.ir:hover{box-shadow:inset 0 0 0 99px rgba(0,0,0,.02)}
+.ir.new{font-weight:700;background:#fff}
+.ir .snd{width:190px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ir .sub{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ir .snip{color:#5f6368;font-weight:400}
+.ir .dt{color:#5f6368;font-weight:400;font-size:12px;white-space:nowrap}
+.star{color:#dadce0}
+
+@media (max-width:680px){
+  .logo span,.srch,.burger{display:none}
+  .pick{margin:8px;padding:8px 10px;font-size:13px}
+  .card{margin:0;border-radius:0;padding:14px 12px 22px}
+  .inbox{margin:0;border-radius:0}
+  .subj{font-size:19px}
+  .ir .snd{width:auto;flex:1}
+  .ir .sub{display:none}
+  .ir{flex-wrap:wrap}
+  .ir .line2{flex-basis:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bar">
+    <div class="burger">&#9776;</div>
+    <div class="logo"><svg width="26" height="20" viewBox="0 0 52 40" aria-hidden="true">
+<path fill="#4285f4" d="M4 40h8V20L0 11v25a4 4 0 0 0 4 4z"/>
+<path fill="#34a853" d="M40 40h8a4 4 0 0 0 4-4V11l-12 9z"/>
+<path fill="#fbbc04" d="M40 4v16l12-9V6c0-4.5-5.1-7.1-8.7-4.4z"/>
+<path fill="#ea4335" d="M12 20V4l14 10.5L40 4v16L26 30.5z"/>
+<path fill="#c5221f" d="M0 6v5l12 9V4L8.7 1.6C5.1-1.1 0 1.5 0 6z"/></svg><span>Gmail</span></div>
+    <div class="srch">&#128269; חפש בהודעות אימייל</div>
+    <div class="ava">ר</div>
+  </div>
+
+  <div class="pick">
+    <label>גיליון:
+      <select id="pick">
+        <option value="18">גיליון 18 · פרשת מקץ תשפ&quot;ז (בעבודה)</option>
+        <option value="17">גיליון 17 · פרשת וישב תשפ&quot;ז</option>
+        <option value="16">גיליון 16 · פרשת וישלח תשפ&quot;ז</option>
+        <option value="15">גיליון 15 · פרשת ויצא תשפ&quot;ז</option>
+        <option value="14">גיליון 14 · פרשת תולדות תשפ&quot;ז</option>
+        <option value="13">גיליון 13 · פרשת חיי שרה תשפ&quot;ז</option>
+        <option value="12">גיליון 12 · פרשת וירא תשפ&quot;ז</option>
+        <option value="11">גיליון 11 · פרשת לך לך תשפ&quot;ז</option>
+        <option value="10">גיליון 10 · פרשת נח תשפ&quot;ז</option>
+        <option value="9">גיליון 9 · פרשת בראשית תשפ&quot;ז</option>
+        <option value="8">גיליון 8 · שמחת תורה תשפ&quot;ז</option>
+        <option value="7">גיליון 7 · סוכות תשפ&quot;ז</option>
+        <option value="6">גיליון 6 · פרשת האזינו (שבת תשובה) תשפ&quot;ז</option>
+        <option value="5">גיליון 5 · ראש השנה תשפ&quot;ז</option>
+        <option value="4">גיליון 4 · פרשת ניצבים-וילך תשפ&quot;ו</option>
+        <option value="3">גיליון 3 · פרשת כי תבוא תשפ&quot;ו</option>
+        <option value="2">גיליון 2 · פרשת כי תצא תשפ&quot;ו</option>
+        <option value="1">גיליון 1 · פרשת שופטים תשפ&quot;ו</option>
+      </select>
+    </label>
+    <div class="tabs" role="tablist">
+      <button class="tab" id="tInbox" role="tab" aria-selected="false">תיבת הדואר</button>
+      <button class="tab" id="tMsg" role="tab" aria-selected="true">ההודעה</button>
+    </div>
+    <div class="note" id="weigh"></div>
+  </div>
+
+  <div class="inbox" id="inbox" hidden></div>
+
+  <div class="card" id="msg">
+    <h1 class="subj"><span id="subj"></span><span class="chip">תיבת דואר נכנס</span></h1>
+    <div class="hdr">
+      <div class="ava">G</div>
+      <div class="who">
+        <b>GYE - רק חזק ואמץ!</b> <span class="addr">&lt;shmor.help@gmail.com&gt;</span><br>
+        <span class="to">אליי &#9662;</span>
+      </div>
+      <div class="when" id="when"></div>
+    </div>
+    <div class="body">
+      <iframe id="fr" title="הגיליון" src=""></iframe>
+      <div class="clip" id="clip" hidden>&#8230; <a href="#" id="clipa">הצגת ההודעה כולה</a>
+        &#8211; ג'ימייל קוטע הודעה מעל 102KB</div>
+    </div>
+    <div class="acts">
+      <div class="btn">&#8617; השב</div>
+      <div class="btn">&#8618; העבר</div>
+    </div>
+  </div>
+
+  <p class="note" style="margin:16px">
+    זו סימולציה של <b>התצוגה</b> של ג'ימייל - שורת התיבה, שורת הנושא, שורת השולח,
+    רוחב הקריאה והמשקל. הגיליון עצמו נטען מהכתובת החיה שלו, ולכן מה שמופיע כאן הוא
+    תמיד הגרסה המעודכנת. שורת הנושא כאן היא כותרת הדף של הגיליון.
+  </p>
+</div>
+
+<script>
+var ROWS = [{"n":18,"s":"רק חזק ואמץ! - פרשת מקץ תשפ\"ז","u":"https://gyenewsletters.netlify.app/drafts/miketz-5787.html","d":"שבת, 12 בדצמ׳ 2026","kb":50,"sent":false},{"n":17,"s":"רק חזק ואמץ! - פרשת וישב תשפ\"ז","u":"https://gyenewsletters.netlify.app/drafts/vayeshev-5787.html","d":"שבת, 5 בדצמ׳ 2026","kb":54,"sent":true},{"n":16,"s":"רק חזק ואמץ! - פרשת וישלח תשפ\"ז","u":"https://gyenewsletters.netlify.app/drafts/vayishlach-5787.html","d":"שבת, 28 בנוב׳ 2026","kb":75,"sent":true},{"n":15,"s":"רק חזק ואמץ! - פרשת ויצא תשפ\"ז","u":"https://gyenewsletters.netlify.app/drafts/vayetze-5787.html","d":"שבת, 21 בנוב׳ 2026","kb":64,"sent":true},{"n":14,"s":"רק חזק ואמץ! - פרשת תולדות תשפ\"ז","u":"https://gyenewsletters.netlify.app/drafts/toldot-5787.html","d":"שבת, 14 בנוב׳ 2026","kb":61,"sent":true},{"n":13,"s":"רק חזק ואמץ! - פרשת חיי שרה תשפ\"ז","u":"https://gyenewsletters.netlify.app/drafts/chayei-sarah-5787.html","d":"שבת, 7 בנוב׳ 2026","kb":62,"sent":true},{"n":12,"s":"רק חזק ואמץ! - פרשת וירא תשפ\"ז","u":"https://gyenewsletters.netlify.app/drafts/vayera-5787.html","d":"שבת, 31 באוק׳ 2026","kb":60,"sent":true},{"n":11,"s":"רק חזק ואמץ! - פרשת לך לך תשפ\"ז","u":"https://gyenewsletters.netlify.app/drafts/lech-lecha-5787.html","d":"שבת, 24 באוק׳ 2026","kb":61,"sent":true},{"n":10,"s":"רק חזק ואמץ! - פרשת נח תשפ\"ז","u":"https://gyenewsletters.netlify.app/drafts/noach-5787.html","d":"שבת, 17 באוק׳ 2026","kb":63,"sent":true},{"n":9,"s":"רק חזק ואמץ! - פרשת בראשית תשפ\"ז","u":"https://gyenewsletters.netlify.app/drafts/bereishit-5787.html","d":"שבת, 10 באוק׳ 2026","kb":56,"sent":true},{"n":8,"s":"רק חזק ואמץ! - שמחת תורה תשפ\"ז","u":"https://gyenewsletters.netlify.app/drafts/simchat-torah-5787.html","d":"שבת, 3 באוק׳ 2026","kb":44,"sent":true},{"n":7,"s":"רק חזק ואמץ! - סוכות תשפ\"ז","u":"https://gyenewsletters.netlify.app/drafts/sukkot-5787.html","d":"שבת, 26 בספט׳ 2026","kb":60,"sent":true},{"n":6,"s":"רק חזק ואמץ! - פרשת האזינו תשפ\"ז","u":"https://gyenewsletters.netlify.app/drafts/haazinu-5787.html","d":"שבת, 19 בספט׳ 2026","kb":63,"sent":true},{"n":5,"s":"רק חזק ואמץ! - ראש השנה תשפ\"ז","u":"https://gyenewsletters.netlify.app/drafts/rosh-hashana-5787.html","d":"שבת, 12 בספט׳ 2026","kb":53,"sent":true},{"n":4,"s":"רק חזק ואמץ! - פרשת ניצבים-וילך תשפ\"ו","u":"https://gyenewsletters.netlify.app/drafts/nitzavim-5786.html","d":"שבת, 5 בספט׳ 2026","kb":55,"sent":true},{"n":3,"s":"רק חזק ואמץ! - פרשת כי תבוא תשפ\"ו","u":"https://gyenewsletters.netlify.app/drafts/ki-tavo-5786.html","d":"שבת, 29 באוג׳ 2026","kb":56,"sent":true},{"n":2,"s":"רק חזק ואמץ! - פרשת כי תצא תשפ\"ו","u":"https://gyenewsletters.netlify.app/drafts/ki-tetze-5786.html","d":"שבת, 22 באוג׳ 2026","kb":60,"sent":true},{"n":1,"s":"רק חזק ואמץ! — פרשת שופטים תשפ\"ו","u":"https://gyenewsletters.netlify.app/drafts/hebrew-header-test.html","d":"שבת, 15 באוג׳ 2026","kb":36,"sent":true}];
+var CLIP = 102;
+var byN = {}; ROWS.forEach(function (r) { byN[r.n] = r; });
+
+function render(n) {
+  var r = byN[n]; if (!r) return;
+  document.getElementById('subj').textContent = r.s;
+  document.getElementById('when').textContent = r.d;
+  document.getElementById('fr').src = r.u;
+  document.getElementById('weigh').textContent =
+    'משקל ההודעה ' + r.kb + 'KB מתוך ' + CLIP + 'KB (הסף שג\'ימייל קוטע בו)';
+  var over = r.kb >= CLIP;
+  document.getElementById('clip').hidden = !over;
+  document.getElementById('clipa').href = r.u;
+  try { history.replaceState(null, '', '?g=' + n); } catch (e) {}
+}
+
+// שורת התיבה: שם השולח, נושא מודגש, ו**בלי קטע אפור** - זה בדיוק מה שמילוי
+// התווים הבלתי נראים (#496/#498) מבטיח, ולכן התצוגה מראה אותו ולא ממציאה טקסט.
+function inbox() {
+  document.getElementById('inbox').innerHTML = ROWS.map(function (r) {
+    return '<div class="ir new" data-n="' + r.n + '">' +
+      '<span class="star">&#9734;</span>' +
+      '<span class="snd">' + 'GYE - רק חזק ואמץ!' + '</span>' +
+      '<span class="sub">' + r.s + ' <span class="snip"></span></span>' +
+      '<span class="line2">' + r.s + '</span>' +
+      '<span class="dt">' + r.d + '</span></div>';
+  }).join('');
+  document.getElementById('inbox').addEventListener('click', function (e) {
+    var row = e.target.closest('.ir'); if (!row) return;
+    document.getElementById('pick').value = row.dataset.n;
+    render(+row.dataset.n); tab('msg');
+  });
+}
+
+function tab(which) {
+  var m = which === 'msg';
+  document.getElementById('msg').hidden = !m;
+  document.getElementById('inbox').hidden = m;
+  document.getElementById('tMsg').setAttribute('aria-selected', m);
+  document.getElementById('tInbox').setAttribute('aria-selected', !m);
+}
+
+document.getElementById('pick').addEventListener('change', function (e) {
+  render(+e.target.value);
+});
+document.getElementById('tMsg').addEventListener('click', function () { tab('msg'); });
+document.getElementById('tInbox').addEventListener('click', function () { tab('inbox'); });
+
+// גובה ה-iframe: אותו מקור, ולכן אפשר למדוד את הגיליון ולתת לדף כולו לגלול
+// כמו בג'ימייל. נכשל בקריאה מקומית (file://) - ואז נשארת הגלילה הפנימית.
+var fr = document.getElementById('fr');
+function fit() {
+  try {
+    var d = fr.contentDocument; if (!d || !d.body) return;
+    var h = Math.max(d.body.scrollHeight, d.documentElement.scrollHeight);
+    if (h > 400) fr.style.height = (h + 40) + 'px';
+  } catch (e) {}
+}
+fr.addEventListener('load', function () { fit(); setTimeout(fit, 600); setTimeout(fit, 2500); });
+window.addEventListener('resize', fit);
+
+inbox();
+var q = +((location.search.match(/[?&]g=(\d+)/) || [])[1] || 0);
+var start = byN[q] ? q : ROWS[0].n;
+document.getElementById('pick').value = start;
+render(start);
+</script>
+</body>
+</html>
