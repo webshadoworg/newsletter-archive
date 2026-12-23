@@ -153,7 +153,12 @@ function render(n) {
   var r = byN[n]; if (!r) return;
   document.getElementById('subj').textContent = r.s;
   document.getElementById('when').textContent = r.d;
-  document.getElementById('fr').src = r.u;
+  // 🔴 #7486 (23.12): ה-iframe נטען **מהכתובת החיה**, ולכן הדפדפן בנייד מגיש
+  //    עותק מהמטמון דקות אחרי פרסום תיקון - רפאל ראה שבירת כותרת שכבר תוקנה,
+  //    ושלושתנו מדדנו דף אחר. מפתח מטמון חד-פעמי לכל רינדור. clipa נשאר
+  //    נקי: זו כתובת להעתקה, ומפתח מטמון בתוכה הוא זבל.
+  document.getElementById('fr').src =
+    r.u + (r.u.indexOf('?') < 0 ? '?' : '&') + 'cb=' + (+new Date());
   document.getElementById('weigh').textContent =
     'משקל ההודעה ' + r.kb + 'KB מתוך ' + CLIP + 'KB (הסף שג\'ימייל קוטע בו)';
   var over = r.kb >= CLIP;
