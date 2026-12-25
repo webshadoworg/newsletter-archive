@@ -106,6 +106,19 @@ function qsheet_() {
   return sh;
 }
 
+/* ------------------------------------------------------------------
+
+------------------------------------------------------------------ */
+function lastDataRow_(sh) {
+  var last = sh.getLastRow();
+  if (last &lt; 2) return 1;
+  var ab = sh.getRange(2, 1, last - 1, 2).getValues();
+  for (var i = ab.length - 1; i &gt;= 0; i--) {
+    if (String(ab[i][0]).trim() !== '' || String(ab[i][1]).trim() !== '') return i + 2;
+  }
+  return 1;
+}
+
 function upsert_(sh, vals, id, width) {
   var last = sh.getLastRow();
   var row = 0;
@@ -121,7 +134,9 @@ function upsert_(sh, vals, id, width) {
     for (var j = 6; j &lt;= 9; j++) if (!vals[j]) vals[j] = cur[j];
     sh.getRange(row, 1, 1, width).setValues([vals]);
   } else {
-    sh.appendRow(vals);
+    row = lastDataRow_(sh) + 1;
+    sh.getRange(row, 1, 1, width).setValues([vals]);
+    return 0;
   }
   return row;
 }
@@ -229,6 +244,63 @@ function fixHistory() {
   if (n) rng.setValues(v);
   SpreadsheetApp.flush();
   Logger.log('fixed rows: ' + n);
+}
+
+/* ------------------------------------------------------------------
+
+------------------------------------------------------------------ */
+function whyGap() {
+  var sh = sheet_();
+  var last = sh.getLastRow(), lastCol = sh.getLastColumn();
+  var data = lastDataRow_(sh);
+  var out = ['\u05de\u05e9\u05d5\u05d1\u05d9\u05dd \u05e2\u05d3 \u05e9\u05d5\u05e8\u05d4 ' + data,
+             '\u05d2\u05d5\u05d2\u05dc \u05e1\u05d5\u05e4\u05e8 \u05e2\u05d3 \u05e9\u05d5\u05e8\u05d4 ' + last + ', \u05e2\u05de\u05d5\u05d3\u05d4 ' + lastCol,
+             '\u05e8\u05d5\u05d7\u05d1 \u05d4\u05de\u05e9\u05d5\u05d1\u05d9\u05dd: ' + HEAD.length + ' \u05e2\u05de\u05d5\u05d3\u05d5\u05ea (A..J)'];
+  var strays = [];
+  if (last &gt; 1) {
+    var v = sh.getRange(1, 1, last, Math.max(lastCol, HEAD.length)).getValues();
+    for (var r = 0; r &lt; v.length; r++) {
+      for (var c = 0; c &lt; v[r].length; c++) {
+        if (String(v[r][c]) === '') continue;
+        if (r + 1 &lt;= data &amp;&amp; c &lt; HEAD.length) continue;
+        strays.push('R' + (r + 1) + 'C' + (c + 1) + ' = ' + JSON.stringify(v[r][c]));
+      }
+    }
+  }
+  out.push(strays.length ? '\u05ea\u05d0\u05d9\u05dd \u05ea\u05d5\u05e2\u05d9\u05dd (' + strays.length + '): ' + strays.slice(0, 40).join(' | ')
+                         : '\u05d0\u05d9\u05df \u05ea\u05d0\u05d9\u05dd \u05ea\u05d5\u05e2\u05d9\u05dd \u05e2\u05dd \u05ea\u05d5\u05db\u05df - \u05d4\u05d7\u05d5\u05e8 \u05e0\u05d5\u05d1\u05e2 \u05de\u05e2\u05d9\u05e6\u05d5\u05d1/\u05de\u05d7\u05e8\u05d5\u05d6\u05ea \u05e8\u05d9\u05e7\u05d4 \u05d1\u05dc\u05d1\u05d3');
+  Logger.log(out.join('\n'));
+  return out.join('\n');
+}
+
+/* ------------------------------------------------------------------
+
+------------------------------------------------------------------ */
+function compactRows() {
+  var sh = sheet_();
+  var last = sh.getLastRow(), lastCol = sh.getLastColumn();
+  if (last &lt; 2) { Logger.log('moved rows: 0'); return 0; }
+  if (lastCol &gt; HEAD.length) {
+    Logger.log('\u05d9\u05e9 \u05ea\u05d5\u05db\u05df \u05de\u05d9\u05de\u05d9\u05df \u05dc\u05e2\u05de\u05d5\u05d3\u05d4 J - \u05d4\u05e8\u05e5 whyGap \u05d5\u05e0\u05e7\u05d4 \u05d9\u05d3\u05e0\u05d9\u05ea'); return -1;
+  }
+  var v = sh.getRange(2, 1, last - 1, HEAD.length).getValues();
+  var keep = [];
+  for (var i = 0; i &lt; v.length; i++) {
+    var hasKey = String(v[i][0]).trim() !== '' || String(v[i][1]).trim() !== '';
+    var hasAny = false;
+    for (var c = 0; c &lt; HEAD.length; c++) if (String(v[i][c]) !== '') hasAny = true;
+    if (hasKey) { keep.push(v[i]); continue; }
+    if (hasAny) { Logger.log('\u05e9\u05d5\u05e8\u05d4 ' + (i + 2) + ' \u05e0\u05d5\u05e9\u05d0\u05ea \u05ea\u05d5\u05db\u05df \u05d1\u05dc\u05d9 \u05ea\u05d0\u05e8\u05d9\u05da \u05d5\u05d1\u05dc\u05d9 \u05de\u05d6\u05d4\u05d4 - \u05d4\u05e8\u05e5 whyGap'); return -1; }
+  }
+  var moved = 0;
+  for (var k = 0; k &lt; keep.length; k++) if (keep[k] !== v[k]) moved++;
+  if (moved) {
+    sh.getRange(2, 1, v.length, HEAD.length).clearContent();
+    sh.getRange(2, 1, keep.length, HEAD.length).setValues(keep);
+  }
+  SpreadsheetApp.flush();
+  Logger.log('moved rows: ' + moved + ' | \u05e9\u05d5\u05e8\u05d5\u05ea \u05de\u05e9\u05d5\u05d1: ' + keep.length);
+  return moved;
 }
 
 /* ==================================================================
